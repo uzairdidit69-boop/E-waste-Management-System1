@@ -20,7 +20,11 @@ class User(Base):
     id = Column(Integer, primary_key=True, index=True)
     email = Column(String(255), nullable=False, unique=True, index=True)
     hashed_password = Column(String(255), nullable=False)
-    role = Column(SAEnum(UserRole), nullable=False, default=UserRole.REQUESTER)
+    role = Column(
+        SAEnum(UserRole, values_callable=lambda enum_cls: [e.value for e in enum_cls]),
+        nullable=False,
+        default=UserRole.REQUESTER,
+    )
     is_active = Column(Boolean, nullable=False, default=True)
     area_id = Column(Integer, ForeignKey("areas.id"), nullable=True)
     created_at = Column(DateTime(timezone=True), server_default=func.now(), nullable=False)
