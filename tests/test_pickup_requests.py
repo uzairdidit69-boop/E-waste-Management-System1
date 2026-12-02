@@ -414,3 +414,38 @@ async def test_requester_cannot_delete_request(client: AsyncClient, db_session: 
         headers={"Authorization": f"Bearer {req_token}"},
     )
     assert resp.status_code == 403
+
+
+@pytest.mark.asyncio
+async def test_create_pickup_request_with_custom_location(client: AsyncClient):
+    """A requester can supply a custom_location, creating or reusing an Area."""
+    req_token = await _register_login(client, "pr_req_custom@example.com", "requester")
+
+    resp1 = await client.post(
+        "/api/pickup-requests",
+        json={"custom_location": "Clifton Block 4", "description": "Old monitor"},
+        headers={"Authorization": f"Bearer {req_token}"},
+    )
+    assert resp1.status_code == 201
+    area_id_1 = resp1.json()["area_id"]
+
+    # Case-insensitive reuse of the same custom area
+    resp2 = await client.post(
+        "/api/pickup-requests",
+        json={"custom_location": "clifton block 4", "description": "Keyboard"},
+        headers={"Authorization": f"Bearer {req_token}"},
+    )
+    assert resp2.status_code == 201
+    assert resp2.json()["area_id"] == area_id_1
+
+
+@pytest.mark.asyncio
+async def test_create_pickup_request_requires_location(client: AsyncClient):
+    """Creating a pickup request without area_id or custom_location returns 422."""
+    req_token = await _register_login(client, "pr_req_noloc@example.com", "requester")
+    resp = await client.post(
+        "/api/pickup-requests",
+        json={"description": "Missing location"},
+        headers={"Authorization": f"Bearer {req_token}"},
+    )
+    assert resp.status_code == 422

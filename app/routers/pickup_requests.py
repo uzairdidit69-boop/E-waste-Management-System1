@@ -3,11 +3,12 @@
 
 from datetime import datetime, UTC
 from fastapi import APIRouter, Depends, HTTPException, Query, status
-from sqlalchemy import or_, select
+from sqlalchemy import func, or_, select
 from sqlalchemy.ext.asyncio import AsyncSession
 
 from app.db import get_db
 from app.deps import get_current_user
+from app.models.areas import Area
 from app.models.collectors import Collector
 from app.models.pickup_requests import PickupRequest, RequestStatus
 from app.models.requesters import Requester
@@ -117,9 +118,28 @@ async def create_pickup_request(
 ):
     """Create a new pickup request. Requester role required."""
     requester = await _get_requester(current_user, db)
+
+    resolved_area_id = body.area_id
+    if body.custom_location:
+        existing_area = (
+            await db.execute(
+                select(Area).where(func.lower(Area.name) == body.custom_location.lower())
+            )
+        ).scalar_one_or_none()
+        if existing_area is not None:
+            resolved_area_id = existing_area.id
+        else:
+            new_area = Area(
+                name=body.custom_location,
+                description="User-added service location",
+            )
+            db.add(new_area)
+            await db.flush()
+            resolved_area_id = new_area.id
+
     pr = PickupRequest(
         requester_id=requester.id,
-        area_id=body.area_id,
+        area_id=resolved_area_id,
         description=body.description,
         scheduled_at=body.scheduled_at,
         status=RequestStatus.PENDING,

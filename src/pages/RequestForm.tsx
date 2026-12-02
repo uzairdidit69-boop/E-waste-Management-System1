@@ -12,7 +12,8 @@ export const RequestForm: React.FC = () => {
   const navigate = useNavigate()
   const toast = useToast()
   const [areas, setAreas] = useState<Area[]>([])
-  const [areaId, setAreaId] = useState<number>(0)
+  const [selectedArea, setSelectedArea] = useState<string>('')
+  const [customLocation, setCustomLocation] = useState<string>('')
   const [description, setDescription] = useState<string>('')
   const [loadingAreas, setLoadingAreas] = useState<boolean>(true)
   const [submitting, setSubmitting] = useState<boolean>(false)
@@ -25,7 +26,9 @@ export const RequestForm: React.FC = () => {
         if (active) {
           setAreas(data)
           if (data.length > 0) {
-            setAreaId(data[0].id)
+            setSelectedArea(String(data[0].id))
+          } else {
+            setSelectedArea('custom')
           }
         }
       })
@@ -44,22 +47,32 @@ export const RequestForm: React.FC = () => {
     }
   }, [toast])
 
+  const isCustom = selectedArea === 'custom'
+  const canSubmit = isCustom ? customLocation.trim().length > 0 : Number(selectedArea) > 0
+
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault()
-    if (!areaId) {
-      setError('Please select a service area')
-      toast.warning('Please select a service area')
+    if (!canSubmit) {
+      const msg = isCustom ? 'Please enter your location' : 'Please select a service area'
+      setError(msg)
+      toast.warning(msg)
       return
     }
     setError('')
     setSubmitting(true)
     try {
+      const payload = isCustom
+        ? {
+            custom_location: customLocation.trim(),
+            description: description.trim() || null,
+          }
+        : {
+            area_id: Number(selectedArea),
+            description: description.trim() || null,
+          }
       await apiFetch<PickupRequest>('/api/pickup-requests', {
         method: 'POST',
-        body: JSON.stringify({
-          area_id: areaId,
-          description: description.trim() || null,
-        }),
+        body: JSON.stringify(payload),
       })
       haptics.success()
       toast.success('Pickup request submitted successfully!')
@@ -99,16 +112,32 @@ export const RequestForm: React.FC = () => {
             <select
               id="new-req-area"
               className="form-input form-select"
-              value={areaId}
-              onChange={e => setAreaId(Number(e.target.value))}
+              value={selectedArea}
+              onChange={e => setSelectedArea(e.target.value)}
               required
             >
-              {areas.length === 0 && <option value="">No areas available</option>}
               {areas.map(a => (
-                <option key={a.id} value={a.id}>{a.name}</option>
+                <option key={a.id} value={String(a.id)}>{a.name}</option>
               ))}
+              <option value="custom">+ Add my own location...</option>
             </select>
           </div>
+
+          {isCustom && (
+            <div className="form-group">
+              <label className="form-label" htmlFor="new-req-custom-location">Custom Location</label>
+              <input
+                id="new-req-custom-location"
+                type="text"
+                className="form-input"
+                maxLength={100}
+                value={customLocation}
+                onChange={e => setCustomLocation(e.target.value)}
+                placeholder="e.g. Clifton Block 4, Karachi or Westside Market"
+                required
+              />
+            </div>
+          )}
 
           <div className="form-group">
             <label className="form-label" htmlFor="new-req-desc">Items Description</label>
@@ -133,7 +162,7 @@ export const RequestForm: React.FC = () => {
               variant="primary"
               size="md"
               loading={submitting}
-              disabled={areas.length === 0}
+              disabled={!canSubmit}
             >
               <IconPlus />
               Submit Request
