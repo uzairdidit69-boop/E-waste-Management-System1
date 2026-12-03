@@ -3,17 +3,17 @@
 
 :root {
   /* PALETTE DESIGN TOKENS */
-  --midnight: #0B0B14;
-  --midnight-surface: #15151F;
-  --electric-blue: #1F4BFF;
-  --blue-deep: #1236C9;
-  --blue-tint: #E8EDFF;
-  --cantaloupe: #FFA05A;
-  --cantaloupe-tint: #FFEBDB;
-  --white: #FFFFFF;
-  --page-bg: #FFFFFF;
-  --muted-text: #6B6B7B;
-  --border-light: rgba(11, 11, 20, 0.08);
+  --midnight: #0B2418;
+  --midnight-surface: #133826;
+  --electric-blue: #16A34A;
+  --blue-deep: #15803D;
+  --blue-tint: #DCFCE7;
+  --cantaloupe: #FF6B35;
+  --cantaloupe-tint: #FFE8DC;
+  --white: #FAF5EB;
+  --page-bg: #FAF5EB;
+  --muted-text: #4B5E53;
+  --border-light: rgba(11, 36, 24, 0.08);
   --border-white: rgba(255, 255, 255, 0.15);
 
   /* RADII */
@@ -134,7 +134,7 @@ html {
 /* Selection colour */
 ::selection {
   background: rgba(255, 160, 90, 0.35);
-  color: #0B0B14;
+  color: #0B2418;
 }
 
 /* Custom minimal scrollbar */
@@ -145,11 +145,11 @@ html {
   background: transparent;
 }
 ::-webkit-scrollbar-thumb {
-  background: rgba(11, 11, 20, 0.15);
+  background: rgba(11, 36, 24, 0.15);
   border-radius: var(--r-pill);
 }
 ::-webkit-scrollbar-thumb:hover {
-  background: rgba(11, 11, 20, 0.25);
+  background: rgba(11, 36, 24, 0.25);
 }
 
 /* Reduced motion support */

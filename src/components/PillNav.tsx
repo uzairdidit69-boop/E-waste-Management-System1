@@ -166,7 +166,7 @@ export const PillNav: React.FC = () => {
               style={{
                 fontSize: '13px',
                 fontWeight: 600,
-                color: '#FFFFFF',
+                color: '#FAF5EB',
                 marginBottom: '2px',
               }}
             >
@@ -199,7 +199,7 @@ export const PillNav: React.FC = () => {
         border: '1px solid rgba(255,255,255,0.1)',
         boxShadow: '0 20px 50px rgba(0,0,0,0.5)',
         zIndex: 10,
-        color: '#FFFFFF',
+        color: '#FAF5EB',
       }}
     >
       {[
@@ -214,7 +214,7 @@ export const PillNav: React.FC = () => {
               fontWeight: 700,
               letterSpacing: '0.08em',
               textTransform: 'uppercase',
-              color: '#FFA05A',
+              color: '#FF6B35',
               marginBottom: '6px',
               paddingLeft: '4px',
             }}
@@ -330,7 +330,7 @@ export const PillNav: React.FC = () => {
                 style={ITEM_STYLE}
                 onMouseEnter={(e) => {
                   (e.currentTarget as HTMLElement).style.background = 'rgba(255,255,255,0.1)'
-                  ;(e.currentTarget as HTMLElement).style.color = '#FFFFFF'
+                  ;(e.currentTarget as HTMLElement).style.color = '#FAF5EB'
                 }}
                 onMouseLeave={(e) => {
                   (e.currentTarget as HTMLElement).style.background = 'transparent'
@@ -341,7 +341,7 @@ export const PillNav: React.FC = () => {
                 <ChevronDown
                   size={13}
                   style={{
-                    color: activeMenu === 'requester' ? '#FFA05A' : 'rgba(255,255,255,0.5)',
+                    color: activeMenu === 'requester' ? '#FF6B35' : 'rgba(255,255,255,0.5)',
                     transition: 'transform 180ms, color 180ms',
                     transform: activeMenu === 'requester' ? 'rotate(180deg)' : 'rotate(0deg)',
                   }}
@@ -358,7 +358,7 @@ export const PillNav: React.FC = () => {
                 style={ITEM_STYLE}
                 onMouseEnter={(e) => {
                   (e.currentTarget as HTMLElement).style.background = 'rgba(255,255,255,0.1)'
-                  ;(e.currentTarget as HTMLElement).style.color = '#FFFFFF'
+                  ;(e.currentTarget as HTMLElement).style.color = '#FAF5EB'
                 }}
                 onMouseLeave={(e) => {
                   (e.currentTarget as HTMLElement).style.background = 'transparent'
@@ -369,7 +369,7 @@ export const PillNav: React.FC = () => {
                 <ChevronDown
                   size={13}
                   style={{
-                    color: activeMenu === 'collector' ? '#FFA05A' : 'rgba(255,255,255,0.5)',
+                    color: activeMenu === 'collector' ? '#FF6B35' : 'rgba(255,255,255,0.5)',
                     transition: 'transform 180ms, color 180ms',
                     transform: activeMenu === 'collector' ? 'rotate(180deg)' : 'rotate(0deg)',
                   }}
@@ -386,7 +386,7 @@ export const PillNav: React.FC = () => {
                 style={ITEM_STYLE}
                 onMouseEnter={(e) => {
                   (e.currentTarget as HTMLElement).style.background = 'rgba(255,255,255,0.1)'
-                  ;(e.currentTarget as HTMLElement).style.color = '#FFFFFF'
+                  ;(e.currentTarget as HTMLElement).style.color = '#FAF5EB'
                 }}
                 onMouseLeave={(e) => {
                   (e.currentTarget as HTMLElement).style.background = 'transparent'
@@ -397,7 +397,7 @@ export const PillNav: React.FC = () => {
                 <ChevronDown
                   size={13}
                   style={{
-                    color: activeMenu === 'recycler' ? '#FFA05A' : 'rgba(255,255,255,0.5)',
+                    color: activeMenu === 'recycler' ? '#FF6B35' : 'rgba(255,255,255,0.5)',
                     transition: 'transform 180ms, color 180ms',
                     transform: activeMenu === 'recycler' ? 'rotate(180deg)' : 'rotate(0deg)',
                   }}
@@ -454,8 +454,8 @@ export const PillNav: React.FC = () => {
                 padding: '0 14px',
                 height: '36px',
                 borderRadius: '999px',
-                background: '#FFA05A',
-                color: '#0B0B14',
+                background: '#FF6B35',
+                color: '#0B2418',
                 fontWeight: 700,
                 fontSize: '13px',
                 textDecoration: 'none',
@@ -468,7 +468,7 @@ export const PillNav: React.FC = () => {
                 (e.currentTarget as HTMLElement).style.background = '#ff9142'
               }}
               onMouseLeave={(e) => {
-                (e.currentTarget as HTMLElement).style.background = '#FFA05A'
+                (e.currentTarget as HTMLElement).style.background = '#FF6B35'
               }}
             >
               <User size={13} />
@@ -495,7 +495,7 @@ export const PillNav: React.FC = () => {
               }}
               onMouseEnter={(e) => {
                 (e.currentTarget as HTMLElement).style.background = 'rgba(255,255,255,0.1)'
-                ;(e.currentTarget as HTMLElement).style.color = '#FFFFFF'
+                ;(e.currentTarget as HTMLElement).style.color = '#FAF5EB'
               }}
               onMouseLeave={(e) => {
                 (e.currentTarget as HTMLElement).style.background = 'transparent'
@@ -515,8 +515,8 @@ export const PillNav: React.FC = () => {
               padding: '0 16px',
               height: '36px',
               borderRadius: '999px',
-              background: '#FFA05A',
-              color: '#0B0B14',
+              background: '#FF6B35',
+              color: '#0B2418',
               fontWeight: 700,
               fontSize: '13px',
               textDecoration: 'none',
@@ -529,7 +529,7 @@ export const PillNav: React.FC = () => {
               (e.currentTarget as HTMLElement).style.background = '#ff9142'
             }}
             onMouseLeave={(e) => {
-              (e.currentTarget as HTMLElement).style.background = '#FFA05A'
+              (e.currentTarget as HTMLElement).style.background = '#FF6B35'
             }}
           >
             Sign in

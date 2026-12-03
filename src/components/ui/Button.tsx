@@ -43,12 +43,12 @@ const SIZE: Record<Size, React.CSSProperties> = {
 }
 
 const VARIANT: Record<Variant, React.CSSProperties> = {
-  primary: { background: '#1F4BFF', color: '#FFFFFF' },
-  brand: { background: '#1F4BFF', color: '#FFFFFF' },
-  accent: { background: '#FFA05A', color: '#0B0B14' },
+  primary: { background: '#16A34A', color: '#FAF5EB' },
+  brand: { background: '#16A34A', color: '#FAF5EB' },
+  accent: { background: '#FF6B35', color: '#0B2418' },
   ghost: {
     background: 'transparent',
-    color: '#0B0B14',
+    color: '#0B2418',
     border: '1px solid rgba(11,11,20,0.14)',
   },
   danger: {
@@ -119,14 +119,14 @@ export const Button = React.forwardRef<HTMLButtonElement, ButtonProps>(
         <style>{`
           @keyframes btnSpin { to { transform: rotate(360deg); } }
           .pill-btn:focus-visible {
-            outline: 2px solid #FFA05A;
+            outline: 2px solid #FF6B35;
             outline-offset: 2px;
           }
           @media (hover: hover) {
-            .pill-btn-primary:hover { background: #1236C9 !important; }
-            .pill-btn-brand:hover   { background: #1236C9 !important; }
+            .pill-btn-primary:hover { background: #15803D !important; }
+            .pill-btn-brand:hover   { background: #15803D !important; }
             .pill-btn-accent:hover  { background: #ff9142 !important; }
-            .pill-btn-ghost:hover   { background: #F5F6FA !important; }
+            .pill-btn-ghost:hover   { background: #F2EADF !important; }
             .pill-btn-danger:hover  { background: #FEE2E2 !important; }
           }
           .pill-btn { will-change: transform; }

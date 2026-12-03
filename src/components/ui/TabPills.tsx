@@ -16,7 +16,7 @@ export const TabPills: React.FC<TabPillsProps> = ({
 }) => {
   return (
     <div
-      className={`inline-flex items-center gap-1.5 p-1 bg-[#E8EDFF] rounded-[999px] ${className}`}
+      className={`inline-flex items-center gap-1.5 p-1 bg-[#DCFCE7] rounded-[999px] ${className}`}
       style={{
         borderRadius: 'var(--r-pill)',
         padding: '4px',
@@ -41,11 +41,11 @@ export const TabPills: React.FC<TabPillsProps> = ({
               fontSize: '13px',
               fontWeight: 600,
               borderRadius: 'var(--r-pill)',
-              backgroundColor: isActive ? '#FFFFFF' : 'transparent',
+              backgroundColor: isActive ? '#FAF5EB' : 'transparent',
               color: isActive ? 'var(--midnight)' : 'var(--muted-text)',
               border: 'none',
               cursor: 'pointer',
-              boxShadow: isActive ? '0 2px 6px rgba(11, 11, 20, 0.08)' : 'none',
+              boxShadow: isActive ? '0 2px 6px rgba(11, 36, 24, 0.08)' : 'none',
               transition: 'all var(--dur-fast) var(--ease)',
             }}
           >

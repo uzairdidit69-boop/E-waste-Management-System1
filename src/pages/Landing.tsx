@@ -232,8 +232,8 @@ export const Landing: React.FC = () => {
       ref={containerRef}
       className="landing-page-root"
       style={{
-        backgroundColor: '#FFFFFF',
-        color: '#0B0B14',
+        backgroundColor: '#FAF5EB',
+        color: '#0B2418',
         overflowX: 'hidden',
         position: 'relative',
         width: '100%',
@@ -250,7 +250,7 @@ export const Landing: React.FC = () => {
           justifyContent: 'center',
           padding: '120px 24px 80px',
           textAlign: 'center',
-          background: 'radial-gradient(ellipse at 50% 20%, #E8EDFF 0%, #FFFFFF 65%)',
+          background: 'radial-gradient(ellipse at 50% 20%, #DCFCE7 0%, #FAF5EB 65%)',
           position: 'relative',
         }}
       >
@@ -262,17 +262,17 @@ export const Landing: React.FC = () => {
             gap: '8px',
             padding: '6px 18px',
             borderRadius: 'var(--r-pill)',
-            backgroundColor: '#FFFFFF',
-            boxShadow: '0 4px 16px rgba(31, 75, 255, 0.08), 0 0 0 1px rgba(31, 75, 255, 0.12)',
+            backgroundColor: '#FAF5EB',
+            boxShadow: '0 4px 16px rgba(22, 163, 74, 0.08), 0 0 0 1px rgba(22, 163, 74, 0.12)',
             marginBottom: '28px',
           }}
         >
-          <Sparkles size={16} color="#1F4BFF" />
+          <Sparkles size={16} color="#16A34A" />
           <span
             style={{
               fontSize: '13px',
               fontWeight: 600,
-              color: '#1F4BFF',
+              color: '#16A34A',
               letterSpacing: '-0.01em',
             }}
           >
@@ -287,7 +287,7 @@ export const Landing: React.FC = () => {
             fontWeight: 700,
             lineHeight: 1.05,
             letterSpacing: '-0.04em',
-            color: '#0B0B14',
+            color: '#0B2418',
             maxWidth: '920px',
             margin: '0 auto 20px',
           }}
@@ -298,7 +298,7 @@ export const Landing: React.FC = () => {
         <p
           style={{
             fontSize: 'clamp(16px, 1.8vw, 20px)',
-            color: '#6B6B7B',
+            color: '#4B5E53',
             maxWidth: '640px',
             lineHeight: 1.5,
             margin: '0 auto 36px',
@@ -337,7 +337,7 @@ export const Landing: React.FC = () => {
             flexDirection: 'column',
             alignItems: 'center',
             gap: '8px',
-            color: '#6B6B7B',
+            color: '#4B5E53',
             fontSize: '12px',
             fontWeight: 500,
             letterSpacing: '0.04em',
@@ -350,7 +350,7 @@ export const Landing: React.FC = () => {
               width: '18px',
               height: '30px',
               borderRadius: '12px',
-              border: '2px solid rgba(11, 11, 20, 0.2)',
+              border: '2px solid rgba(11, 36, 24, 0.2)',
               display: 'flex',
               justifyContent: 'center',
               paddingTop: '6px',
@@ -360,7 +360,7 @@ export const Landing: React.FC = () => {
               style={{
                 width: '4px',
                 height: '6px',
-                background: '#1F4BFF',
+                background: '#16A34A',
                 borderRadius: '2px',
                 animation: 'bounce 1.6s infinite ease-in-out',
               }}
@@ -376,7 +376,7 @@ export const Landing: React.FC = () => {
         style={{
           width: '100%',
           minHeight: '100vh',
-          backgroundColor: '#FFFFFF',
+          backgroundColor: '#FAF5EB',
           display: 'flex',
           flexDirection: 'column',
           alignItems: 'center',
@@ -420,7 +420,7 @@ export const Landing: React.FC = () => {
                 fontWeight: 700,
                 letterSpacing: '-0.05em',
                 lineHeight: 0.9,
-                color: '#FFA05A',
+                color: '#FF6B35',
                 userSelect: 'none',
               }}
             >
@@ -451,7 +451,7 @@ export const Landing: React.FC = () => {
                 fontWeight: 700,
                 letterSpacing: '-0.05em',
                 lineHeight: 0.9,
-                color: '#1F4BFF',
+                color: '#16A34A',
                 userSelect: 'none',
               }}
             >
@@ -482,7 +482,7 @@ export const Landing: React.FC = () => {
                 fontWeight: 700,
                 letterSpacing: '-0.05em',
                 lineHeight: 0.9,
-                color: '#0B0B14',
+                color: '#0B2418',
                 userSelect: 'none',
               }}
             >
@@ -499,8 +499,8 @@ export const Landing: React.FC = () => {
         style={{
           width: '100%',
           minHeight: '100vh',
-          backgroundColor: '#1F4BFF',
-          color: '#FFFFFF',
+          backgroundColor: '#16A34A',
+          color: '#FAF5EB',
           position: 'relative',
           overflow: 'hidden',
           display: 'flex',
@@ -518,7 +518,7 @@ export const Landing: React.FC = () => {
             fontWeight: 700,
             letterSpacing: '-0.04em',
             lineHeight: 1,
-            color: '#FFFFFF',
+            color: '#FAF5EB',
             textAlign: 'center',
             margin: '0 auto',
             zIndex: 10,
@@ -542,7 +542,7 @@ export const Landing: React.FC = () => {
             style={{
               width: '330px',
               height: '660px',
-              backgroundColor: '#FFFFFF',
+              backgroundColor: '#FAF5EB',
               boxShadow: '0 30px 80px -15px rgba(0, 0, 0, 0.5), 0 0 0 1px rgba(255, 255, 255, 0.4)',
             }}
           >
@@ -562,17 +562,17 @@ export const Landing: React.FC = () => {
                 <div style={{ display: 'flex', flexDirection: 'column', gap: '12px' }}>
                   <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between' }}>
                     <div>
-                      <div style={{ fontSize: '11px', color: '#6B6B7B', fontWeight: 600 }}>WELCOME BACK</div>
-                      <div style={{ fontSize: '18px', fontWeight: 700, color: '#0B0B14' }}>Sarah Connor</div>
+                      <div style={{ fontSize: '11px', color: '#4B5E53', fontWeight: 600 }}>WELCOME BACK</div>
+                      <div style={{ fontSize: '18px', fontWeight: 700, color: '#0B2418' }}>Sarah Connor</div>
                     </div>
                     <div
                       style={{
                         padding: '4px 10px',
-                        background: '#E8EDFF',
+                        background: '#DCFCE7',
                         borderRadius: '999px',
                         fontSize: '11px',
                         fontWeight: 700,
-                        color: '#1F4BFF',
+                        color: '#16A34A',
                       }}
                     >
                       Household
@@ -582,51 +582,51 @@ export const Landing: React.FC = () => {
                   {/* Impact quick card */}
                   <div
                     style={{
-                      background: 'linear-gradient(135deg, #15151F 0%, #0B0B14 100%)',
+                      background: 'linear-gradient(135deg, #133826 0%, #0B2418 100%)',
                       borderRadius: '16px',
                       padding: '16px',
-                      color: '#FFFFFF',
+                      color: '#FAF5EB',
                     }}
                   >
-                    <div style={{ fontSize: '11px', color: '#A0A0B0', marginBottom: '4px' }}>VERIFIED IMPACT</div>
-                    <div style={{ fontSize: '24px', fontWeight: 700, color: '#FFA05A' }}>34.2 kg</div>
-                    <div style={{ fontSize: '12px', color: '#A0A0B0' }}>diverted from landfills this year</div>
+                    <div style={{ fontSize: '11px', color: '#A7C4B5', marginBottom: '4px' }}>VERIFIED IMPACT</div>
+                    <div style={{ fontSize: '24px', fontWeight: 700, color: '#FF6B35' }}>34.2 kg</div>
+                    <div style={{ fontSize: '12px', color: '#A7C4B5' }}>diverted from landfills this year</div>
                   </div>
 
                   {/* Action row */}
                   <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '8px' }}>
                     <div
                       style={{
-                        background: '#F5F6FA',
+                        background: '#F2EADF',
                         padding: '12px',
                         borderRadius: '14px',
                         textAlign: 'center',
                       }}
                     >
-                      <Plus size={20} color="#1F4BFF" style={{ margin: '0 auto 4px' }} />
-                      <div style={{ fontSize: '12px', fontWeight: 600, color: '#0B0B14' }}>New Pickup</div>
+                      <Plus size={20} color="#16A34A" style={{ margin: '0 auto 4px' }} />
+                      <div style={{ fontSize: '12px', fontWeight: 600, color: '#0B2418' }}>New Pickup</div>
                     </div>
                     <div
                       style={{
-                        background: '#F5F6FA',
+                        background: '#F2EADF',
                         padding: '12px',
                         borderRadius: '14px',
                         textAlign: 'center',
                       }}
                     >
                       <ShieldCheck size={20} color="#059669" style={{ margin: '0 auto 4px' }} />
-                      <div style={{ fontSize: '12px', fontWeight: 600, color: '#0B0B14' }}>Certificate</div>
+                      <div style={{ fontSize: '12px', fontWeight: 600, color: '#0B2418' }}>Certificate</div>
                     </div>
                   </div>
 
                   {/* Recent items list */}
                   <div style={{ marginTop: '4px' }}>
-                    <div style={{ fontSize: '12px', fontWeight: 700, marginBottom: '8px', color: '#0B0B14' }}>
+                    <div style={{ fontSize: '12px', fontWeight: 700, marginBottom: '8px', color: '#0B2418' }}>
                       Recent pickups
                     </div>
                     <div
                       style={{
-                        background: '#FFFFFF',
+                        background: '#FAF5EB',
                         border: '1px solid #E5E7EB',
                         borderRadius: '12px',
                         padding: '10px 12px',
@@ -641,18 +641,18 @@ export const Landing: React.FC = () => {
                             width: '32px',
                             height: '32px',
                             borderRadius: '8px',
-                            background: '#FFEBDB',
+                            background: '#FFE8DC',
                             display: 'flex',
                             alignItems: 'center',
                             justifyContent: 'center',
-                            color: '#FFA05A',
+                            color: '#FF6B35',
                           }}
                         >
                           <Cpu size={16} />
                         </div>
                         <div>
-                          <div style={{ fontSize: '12px', fontWeight: 600, color: '#0B0B14' }}>MacBook Pro 15"</div>
-                          <div style={{ fontSize: '10px', color: '#6B6B7B' }}>Completed • Nov 18</div>
+                          <div style={{ fontSize: '12px', fontWeight: 600, color: '#0B2418' }}>MacBook Pro 15"</div>
+                          <div style={{ fontSize: '10px', color: '#4B5E53' }}>Completed • Nov 18</div>
                         </div>
                       </div>
                       <span
@@ -675,34 +675,34 @@ export const Landing: React.FC = () => {
               {activeStep === 1 && (
                 /* 02 Request Screen */
                 <div style={{ display: 'flex', flexDirection: 'column', gap: '10px' }}>
-                  <div style={{ fontSize: '16px', fontWeight: 700, color: '#0B0B14' }}>Schedule Pickup</div>
-                  <div style={{ fontSize: '11px', color: '#6B6B7B' }}>Select electronics to recycle:</div>
+                  <div style={{ fontSize: '16px', fontWeight: 700, color: '#0B2418' }}>Schedule Pickup</div>
+                  <div style={{ fontSize: '11px', color: '#4B5E53' }}>Select electronics to recycle:</div>
 
                   {/* Category tiles */}
                   <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '8px' }}>
                     <div
                       style={{
-                        border: '2px solid #1F4BFF',
-                        background: '#E8EDFF',
+                        border: '2px solid #16A34A',
+                        background: '#DCFCE7',
                         borderRadius: '12px',
                         padding: '10px',
                         textAlign: 'center',
                       }}
                     >
-                      <Monitor size={22} color="#1F4BFF" style={{ margin: '0 auto 4px' }} />
-                      <div style={{ fontSize: '11px', fontWeight: 700, color: '#1F4BFF' }}>Computers (2)</div>
+                      <Monitor size={22} color="#16A34A" style={{ margin: '0 auto 4px' }} />
+                      <div style={{ fontSize: '11px', fontWeight: 700, color: '#16A34A' }}>Computers (2)</div>
                     </div>
                     <div
                       style={{
                         border: '1px solid #E5E7EB',
-                        background: '#FFFFFF',
+                        background: '#FAF5EB',
                         borderRadius: '12px',
                         padding: '10px',
                         textAlign: 'center',
                       }}
                     >
-                      <BatteryCharging size={22} color="#6B6B7B" style={{ margin: '0 auto 4px' }} />
-                      <div style={{ fontSize: '11px', fontWeight: 600, color: '#0B0B14' }}>Batteries</div>
+                      <BatteryCharging size={22} color="#4B5E53" style={{ margin: '0 auto 4px' }} />
+                      <div style={{ fontSize: '11px', fontWeight: 600, color: '#0B2418' }}>Batteries</div>
                     </div>
                   </div>
 
@@ -715,11 +715,11 @@ export const Landing: React.FC = () => {
                       border: '1px solid #E5E7EB',
                     }}
                   >
-                    <div style={{ fontSize: '10px', fontWeight: 700, color: '#6B6B7B', marginBottom: '4px' }}>
+                    <div style={{ fontSize: '10px', fontWeight: 700, color: '#4B5E53', marginBottom: '4px' }}>
                       PICKUP WINDOW
                     </div>
                     <div style={{ display: 'flex', alignItems: 'center', gap: '6px', fontSize: '12px', fontWeight: 600 }}>
-                      <Clock size={14} color="#1F4BFF" />
+                      <Clock size={14} color="#16A34A" />
                       Tomorrow, 10:00 AM – 2:00 PM
                     </div>
                   </div>
@@ -733,11 +733,11 @@ export const Landing: React.FC = () => {
                       border: '1px solid #E5E7EB',
                     }}
                   >
-                    <div style={{ fontSize: '10px', fontWeight: 700, color: '#6B6B7B', marginBottom: '4px' }}>
+                    <div style={{ fontSize: '10px', fontWeight: 700, color: '#4B5E53', marginBottom: '4px' }}>
                       SERVICE ADDRESS
                     </div>
                     <div style={{ display: 'flex', alignItems: 'center', gap: '6px', fontSize: '12px', fontWeight: 600 }}>
-                      <MapPin size={14} color="#FFA05A" />
+                      <MapPin size={14} color="#FF6B35" />
                       742 Evergreen Terrace, Sector 4
                     </div>
                   </div>
@@ -747,8 +747,8 @@ export const Landing: React.FC = () => {
                       marginTop: '6px',
                       height: '40px',
                       borderRadius: '999px',
-                      background: '#1F4BFF',
-                      color: '#FFFFFF',
+                      background: '#16A34A',
+                      color: '#FAF5EB',
                       fontWeight: 600,
                       fontSize: '13px',
                       border: 'none',
@@ -765,7 +765,7 @@ export const Landing: React.FC = () => {
                 <div style={{ display: 'flex', flexDirection: 'column', gap: '10px' }}>
                   <div
                     style={{
-                      background: '#E8EDFF',
+                      background: '#DCFCE7',
                       borderRadius: '12px',
                       padding: '10px',
                       display: 'flex',
@@ -773,10 +773,10 @@ export const Landing: React.FC = () => {
                       gap: '8px',
                     }}
                   >
-                    <Truck size={20} color="#1F4BFF" />
+                    <Truck size={20} color="#16A34A" />
                     <div>
-                      <div style={{ fontSize: '12px', fontWeight: 700, color: '#1F4BFF' }}>Collector Dispatched</div>
-                      <div style={{ fontSize: '10px', color: '#1F4BFF', opacity: 0.8 }}>Estimated arrival in 14 mins</div>
+                      <div style={{ fontSize: '12px', fontWeight: 700, color: '#16A34A' }}>Collector Dispatched</div>
+                      <div style={{ fontSize: '10px', color: '#16A34A', opacity: 0.8 }}>Estimated arrival in 14 mins</div>
                     </div>
                   </div>
 
@@ -786,7 +786,7 @@ export const Landing: React.FC = () => {
                       border: '1px solid #E5E7EB',
                       borderRadius: '14px',
                       padding: '12px',
-                      background: '#FFFFFF',
+                      background: '#FAF5EB',
                     }}
                   >
                     <div style={{ display: 'flex', alignItems: 'center', gap: '10px' }}>
@@ -795,8 +795,8 @@ export const Landing: React.FC = () => {
                           width: '40px',
                           height: '40px',
                           borderRadius: '50%',
-                          background: '#0B0B14',
-                          color: '#FFFFFF',
+                          background: '#0B2418',
+                          color: '#FAF5EB',
                           display: 'flex',
                           alignItems: 'center',
                           justifyContent: 'center',
@@ -807,15 +807,15 @@ export const Landing: React.FC = () => {
                         MC
                       </div>
                       <div style={{ flex: 1 }}>
-                        <div style={{ fontSize: '13px', fontWeight: 700, color: '#0B0B14' }}>Marcus Chen</div>
-                        <div style={{ fontSize: '11px', color: '#6B6B7B' }}>Verified Green Courier ★ 4.9</div>
+                        <div style={{ fontSize: '13px', fontWeight: 700, color: '#0B2418' }}>Marcus Chen</div>
+                        <div style={{ fontSize: '11px', color: '#4B5E53' }}>Verified Green Courier ★ 4.9</div>
                       </div>
                       <span
                         style={{
                           fontSize: '10px',
                           fontWeight: 700,
-                          background: '#FFEBDB',
-                          color: '#FFA05A',
+                          background: '#FFE8DC',
+                          color: '#FF6B35',
                           padding: '2px 8px',
                           borderRadius: '999px',
                         }}
@@ -845,31 +845,31 @@ export const Landing: React.FC = () => {
               {activeStep === 3 && (
                 /* 04 Recycle Screen */
                 <div style={{ display: 'flex', flexDirection: 'column', gap: '10px' }}>
-                  <div style={{ fontSize: '16px', fontWeight: 700, color: '#0B0B14' }}>Facility Processing</div>
-                  <div style={{ fontSize: '11px', color: '#6B6B7B' }}>EcoCycle Certified Refining Hub #8</div>
+                  <div style={{ fontSize: '16px', fontWeight: 700, color: '#0B2418' }}>Facility Processing</div>
+                  <div style={{ fontSize: '11px', color: '#4B5E53' }}>EcoCycle Certified Refining Hub #8</div>
 
                   {/* Materials breakdown */}
                   <div
                     style={{
-                      background: '#15151F',
+                      background: '#133826',
                       borderRadius: '14px',
                       padding: '14px',
-                      color: '#FFFFFF',
+                      color: '#FAF5EB',
                     }}
                   >
-                    <div style={{ fontSize: '11px', color: '#A0A0B0', marginBottom: '8px' }}>
+                    <div style={{ fontSize: '11px', color: '#A7C4B5', marginBottom: '8px' }}>
                       PRECIOUS MATERIALS RECLAIMED
                     </div>
                     <div style={{ display: 'flex', justifyContent: 'space-between', marginBottom: '6px' }}>
-                      <span style={{ fontSize: '12px', color: '#FFFFFF' }}>Gold (Au)</span>
-                      <span style={{ fontSize: '12px', fontWeight: 700, color: '#FFA05A' }}>0.82 grams</span>
+                      <span style={{ fontSize: '12px', color: '#FAF5EB' }}>Gold (Au)</span>
+                      <span style={{ fontSize: '12px', fontWeight: 700, color: '#FF6B35' }}>0.82 grams</span>
                     </div>
                     <div style={{ display: 'flex', justifyContent: 'space-between', marginBottom: '6px' }}>
-                      <span style={{ fontSize: '12px', color: '#FFFFFF' }}>Copper (Cu)</span>
-                      <span style={{ fontSize: '12px', fontWeight: 700, color: '#1F4BFF' }}>4.20 kg</span>
+                      <span style={{ fontSize: '12px', color: '#FAF5EB' }}>Copper (Cu)</span>
+                      <span style={{ fontSize: '12px', fontWeight: 700, color: '#16A34A' }}>4.20 kg</span>
                     </div>
                     <div style={{ display: 'flex', justifyContent: 'space-between' }}>
-                      <span style={{ fontSize: '12px', color: '#FFFFFF' }}>Rare Earths</span>
+                      <span style={{ fontSize: '12px', color: '#FAF5EB' }}>Rare Earths</span>
                       <span style={{ fontSize: '12px', fontWeight: 700, color: '#059669' }}>1.15 kg</span>
                     </div>
                   </div>
@@ -900,19 +900,19 @@ export const Landing: React.FC = () => {
               {activeStep === 4 && (
                 /* 05 Track Screen */
                 <div style={{ display: 'flex', flexDirection: 'column', gap: '10px' }}>
-                  <div style={{ fontSize: '16px', fontWeight: 700, color: '#0B0B14' }}>Impact Certificate</div>
-                  <div style={{ fontSize: '11px', color: '#6B6B7B' }}>Cryptographic environmental ledger</div>
+                  <div style={{ fontSize: '16px', fontWeight: 700, color: '#0B2418' }}>Impact Certificate</div>
+                  <div style={{ fontSize: '11px', color: '#4B5E53' }}>Cryptographic environmental ledger</div>
 
                   <div
                     style={{
-                      background: 'linear-gradient(135deg, #1F4BFF 0%, #1236C9 100%)',
+                      background: 'linear-gradient(135deg, #16A34A 0%, #15803D 100%)',
                       borderRadius: '14px',
                       padding: '16px',
-                      color: '#FFFFFF',
+                      color: '#FAF5EB',
                       textAlign: 'center',
                     }}
                   >
-                    <Award size={32} color="#FFFFFF" style={{ margin: '0 auto 6px' }} />
+                    <Award size={32} color="#FAF5EB" style={{ margin: '0 auto 6px' }} />
                     <div style={{ fontSize: '18px', fontWeight: 700 }}>148.5 kg CO₂e Saved</div>
                     <div style={{ fontSize: '11px', opacity: 0.85, marginTop: '2px' }}>
                       Equivalent to 620 miles driven in gasoline car
@@ -927,12 +927,12 @@ export const Landing: React.FC = () => {
                       background: '#F9FAFB',
                     }}
                   >
-                    <div style={{ fontSize: '10px', fontWeight: 700, color: '#6B6B7B' }}>VERIFIED BLOCK HASH</div>
+                    <div style={{ fontSize: '10px', fontWeight: 700, color: '#4B5E53' }}>VERIFIED BLOCK HASH</div>
                     <div
                       style={{
                         fontSize: '11px',
                         fontFamily: 'monospace',
-                        color: '#0B0B14',
+                        color: '#0B2418',
                         overflow: 'hidden',
                         textOverflow: 'ellipsis',
                         whiteSpace: 'nowrap',
@@ -946,8 +946,8 @@ export const Landing: React.FC = () => {
                     style={{
                       height: '38px',
                       borderRadius: '999px',
-                      background: '#0B0B14',
-                      color: '#FFFFFF',
+                      background: '#0B2418',
+                      color: '#FAF5EB',
                       fontWeight: 600,
                       fontSize: '12px',
                       border: 'none',
@@ -993,7 +993,7 @@ export const Landing: React.FC = () => {
               style={{
                 fontSize: 'clamp(22px, 2.5vw, 32px)',
                 fontWeight: 700,
-                color: '#FFFFFF',
+                color: '#FAF5EB',
                 letterSpacing: '-0.03em',
                 marginBottom: '8px',
               }}
@@ -1027,8 +1027,8 @@ export const Landing: React.FC = () => {
         style={{
           width: '100%',
           minHeight: '100vh',
-          backgroundColor: '#0B0B14',
-          color: '#FFFFFF',
+          backgroundColor: '#0B2418',
+          color: '#FAF5EB',
           position: 'relative',
           overflow: 'hidden',
           display: 'flex',
@@ -1057,7 +1057,7 @@ export const Landing: React.FC = () => {
               height: '100%',
               borderRadius: '50%',
               background:
-                'conic-gradient(from 0deg, #1F4BFF, #FFA05A, #1236C9, #FFEBDB, #1F4BFF)',
+                'conic-gradient(from 0deg, #16A34A, #FF6B35, #15803D, #FFE8DC, #16A34A)',
               filter: 'blur(65px)',
               animation: 'rotateTorus 22s linear infinite',
             }}
@@ -1099,8 +1099,8 @@ export const Landing: React.FC = () => {
                 border: '1px solid rgba(255, 255, 255, 0.12)',
               }}
             >
-              <Leaf size={14} color="#FFA05A" />
-              <span style={{ fontSize: '12px', fontWeight: 600, color: '#FFA05A' }}>
+              <Leaf size={14} color="#FF6B35" />
+              <span style={{ fontSize: '12px', fontWeight: 600, color: '#FF6B35' }}>
                 Join 18,000+ generators
               </span>
             </div>
@@ -1111,7 +1111,7 @@ export const Landing: React.FC = () => {
                 fontWeight: 700,
                 letterSpacing: '-0.04em',
                 lineHeight: 1.05,
-                color: '#FFFFFF',
+                color: '#FAF5EB',
                 margin: 0,
               }}
             >
@@ -1121,7 +1121,7 @@ export const Landing: React.FC = () => {
             <p
               style={{
                 fontSize: 'clamp(16px, 1.8vw, 20px)',
-                color: '#A0A0B0',
+                color: '#A7C4B5',
                 lineHeight: 1.6,
                 maxWidth: '520px',
                 margin: 0,
@@ -1168,12 +1168,12 @@ export const Landing: React.FC = () => {
               style={{
                 width: '340px',
                 height: '670px',
-                backgroundColor: '#15151F',
+                backgroundColor: '#133826',
                 border: '1px solid rgba(255, 255, 255, 0.15)',
               }}
               screenStyle={{
-                backgroundColor: '#0B0B14',
-                color: '#FFFFFF',
+                backgroundColor: '#0B2418',
+                color: '#FAF5EB',
               }}
             >
               {/* Top Segmented Toggle */}
@@ -1210,7 +1210,7 @@ export const Landing: React.FC = () => {
                     {/* Household Card 1 */}
                     <div
                       style={{
-                        background: '#15151F',
+                        background: '#133826',
                         border: '1px solid rgba(255, 255, 255, 0.1)',
                         borderRadius: '16px',
                         padding: '16px',
@@ -1222,8 +1222,8 @@ export const Landing: React.FC = () => {
                             width: '36px',
                             height: '36px',
                             borderRadius: '10px',
-                            background: '#FFEBDB',
-                            color: '#FFA05A',
+                            background: '#FFE8DC',
+                            color: '#FF6B35',
                             display: 'flex',
                             alignItems: 'center',
                             justifyContent: 'center',
@@ -1232,16 +1232,16 @@ export const Landing: React.FC = () => {
                           <Plus size={20} />
                         </div>
                         <div>
-                          <div style={{ fontSize: '13px', fontWeight: 700, color: '#FFFFFF' }}>
+                          <div style={{ fontSize: '13px', fontWeight: 700, color: '#FAF5EB' }}>
                             Free Doorstep Collection
                           </div>
-                          <div style={{ fontSize: '11px', color: '#A0A0B0' }}>For phones, laptops, and wires</div>
+                          <div style={{ fontSize: '11px', color: '#A7C4B5' }}>For phones, laptops, and wires</div>
                         </div>
                       </div>
                       <div
                         style={{
                           fontSize: '11px',
-                          color: '#A0A0B0',
+                          color: '#A7C4B5',
                           lineHeight: 1.4,
                         }}
                       >
@@ -1253,16 +1253,16 @@ export const Landing: React.FC = () => {
                     <div
                       style={{
                         background: 'linear-gradient(135deg, rgba(31,75,255,0.15) 0%, rgba(255,160,90,0.15) 100%)',
-                        border: '1px solid rgba(31, 75, 255, 0.3)',
+                        border: '1px solid rgba(22, 163, 74, 0.3)',
                         borderRadius: '16px',
                         padding: '16px',
                       }}
                     >
-                      <div style={{ fontSize: '10px', fontWeight: 700, color: '#FFA05A', marginBottom: '4px' }}>
+                      <div style={{ fontSize: '10px', fontWeight: 700, color: '#FF6B35', marginBottom: '4px' }}>
                         REWARDS WALLET
                       </div>
-                      <div style={{ fontSize: '20px', fontWeight: 700, color: '#FFFFFF' }}>480 Green Points</div>
-                      <div style={{ fontSize: '11px', color: '#A0A0B0', marginTop: '4px' }}>
+                      <div style={{ fontSize: '20px', fontWeight: 700, color: '#FAF5EB' }}>480 Green Points</div>
+                      <div style={{ fontSize: '11px', color: '#A7C4B5', marginTop: '4px' }}>
                         Redeemable for eco-store discounts & carbon offset credits.
                       </div>
                     </div>
@@ -1270,7 +1270,7 @@ export const Landing: React.FC = () => {
                     {/* Household Card 3: Drop-off locator */}
                     <div
                       style={{
-                        background: '#15151F',
+                        background: '#133826',
                         border: '1px solid rgba(255, 255, 255, 0.1)',
                         borderRadius: '16px',
                         padding: '14px',
@@ -1280,15 +1280,15 @@ export const Landing: React.FC = () => {
                       }}
                     >
                       <div style={{ display: 'flex', alignItems: 'center', gap: '8px' }}>
-                        <MapPin size={18} color="#1F4BFF" />
+                        <MapPin size={18} color="#16A34A" />
                         <div>
-                          <div style={{ fontSize: '12px', fontWeight: 600, color: '#FFFFFF' }}>
+                          <div style={{ fontSize: '12px', fontWeight: 600, color: '#FAF5EB' }}>
                             14 Smart Drop Kiosks
                           </div>
-                          <div style={{ fontSize: '10px', color: '#A0A0B0' }}>Within 5 miles of your location</div>
+                          <div style={{ fontSize: '10px', color: '#A7C4B5' }}>Within 5 miles of your location</div>
                         </div>
                       </div>
-                      <ChevronRight size={16} color="#A0A0B0" />
+                      <ChevronRight size={16} color="#A7C4B5" />
                     </div>
                   </>
                 ) : (
@@ -1296,7 +1296,7 @@ export const Landing: React.FC = () => {
                     {/* Business Card 1: ITAD Solutions */}
                     <div
                       style={{
-                        background: '#15151F',
+                        background: '#133826',
                         border: '1px solid rgba(255, 255, 255, 0.1)',
                         borderRadius: '16px',
                         padding: '16px',
@@ -1308,8 +1308,8 @@ export const Landing: React.FC = () => {
                             width: '36px',
                             height: '36px',
                             borderRadius: '10px',
-                            background: '#E8EDFF',
-                            color: '#1F4BFF',
+                            background: '#DCFCE7',
+                            color: '#16A34A',
                             display: 'flex',
                             alignItems: 'center',
                             justifyContent: 'center',
@@ -1318,13 +1318,13 @@ export const Landing: React.FC = () => {
                           <ShieldCheck size={20} />
                         </div>
                         <div>
-                          <div style={{ fontSize: '13px', fontWeight: 700, color: '#FFFFFF' }}>
+                          <div style={{ fontSize: '13px', fontWeight: 700, color: '#FAF5EB' }}>
                             Enterprise IT Asset Disposition
                           </div>
-                          <div style={{ fontSize: '11px', color: '#A0A0B0' }}>Palletized corporate bulk collection</div>
+                          <div style={{ fontSize: '11px', color: '#A7C4B5' }}>Palletized corporate bulk collection</div>
                         </div>
                       </div>
-                      <div style={{ fontSize: '11px', color: '#A0A0B0', lineHeight: 1.4 }}>
+                      <div style={{ fontSize: '11px', color: '#A7C4B5', lineHeight: 1.4 }}>
                         Full serial-number asset ledger, tamper-evident security cages, and certified chain of custody.
                       </div>
                     </div>
@@ -1333,18 +1333,18 @@ export const Landing: React.FC = () => {
                     <div
                       style={{
                         background: 'linear-gradient(135deg, rgba(31,75,255,0.2) 0%, rgba(5,150,105,0.15) 100%)',
-                        border: '1px solid rgba(31, 75, 255, 0.3)',
+                        border: '1px solid rgba(22, 163, 74, 0.3)',
                         borderRadius: '16px',
                         padding: '16px',
                       }}
                     >
-                      <div style={{ fontSize: '10px', fontWeight: 700, color: '#1F4BFF', marginBottom: '4px' }}>
+                      <div style={{ fontSize: '10px', fontWeight: 700, color: '#16A34A', marginBottom: '4px' }}>
                         NIST 800-88 SANITIZATION
                       </div>
-                      <div style={{ fontSize: '16px', fontWeight: 700, color: '#FFFFFF' }}>
+                      <div style={{ fontSize: '16px', fontWeight: 700, color: '#FAF5EB' }}>
                         Auditable Data Destruction
                       </div>
-                      <div style={{ fontSize: '11px', color: '#A0A0B0', marginTop: '4px' }}>
+                      <div style={{ fontSize: '11px', color: '#A7C4B5', marginTop: '4px' }}>
                         Degaussing, mechanical shredding, and instant downloadable compliance certificates.
                       </div>
                     </div>
@@ -1352,7 +1352,7 @@ export const Landing: React.FC = () => {
                     {/* Business Card 3: ESG Scope 3 Dashboard */}
                     <div
                       style={{
-                        background: '#15151F',
+                        background: '#133826',
                         border: '1px solid rgba(255, 255, 255, 0.1)',
                         borderRadius: '16px',
                         padding: '14px',
@@ -1362,15 +1362,15 @@ export const Landing: React.FC = () => {
                       }}
                     >
                       <div style={{ display: 'flex', alignItems: 'center', gap: '8px' }}>
-                        <Award size={18} color="#FFA05A" />
+                        <Award size={18} color="#FF6B35" />
                         <div>
-                          <div style={{ fontSize: '12px', fontWeight: 600, color: '#FFFFFF' }}>
+                          <div style={{ fontSize: '12px', fontWeight: 600, color: '#FAF5EB' }}>
                             Automated Scope 3 GHG Reports
                           </div>
-                          <div style={{ fontSize: '10px', color: '#A0A0B0' }}>Exportable for SEC & CSRD filings</div>
+                          <div style={{ fontSize: '10px', color: '#A7C4B5' }}>Exportable for SEC & CSRD filings</div>
                         </div>
                       </div>
-                      <ChevronRight size={16} color="#A0A0B0" />
+                      <ChevronRight size={16} color="#A7C4B5" />
                     </div>
                   </>
                 )}
@@ -1383,10 +1383,10 @@ export const Landing: React.FC = () => {
       {/* ─── 4. FOOTER (Silent area choice: minimal dark) ─── */}
       <footer
         style={{
-          backgroundColor: '#0B0B14',
+          backgroundColor: '#0B2418',
           borderTop: '1px solid rgba(255, 255, 255, 0.08)',
           padding: '48px 32px 120px', // Extra bottom padding for floating PillNav
-          color: '#A0A0B0',
+          color: '#A7C4B5',
           fontSize: '13px',
         }}
       >
@@ -1415,18 +1415,18 @@ export const Landing: React.FC = () => {
                   width: '32px',
                   height: '32px',
                   borderRadius: '8px',
-                  background: '#1F4BFF',
+                  background: '#16A34A',
                   display: 'flex',
                   alignItems: 'center',
                   justifyContent: 'center',
-                  color: '#FFFFFF',
+                  color: '#FAF5EB',
                 }}
               >
                 <Recycle size={18} />
               </div>
               <div>
-                <span style={{ fontSize: '16px', fontWeight: 700, color: '#FFFFFF' }}>EcoTrack</span>
-                <span style={{ fontSize: '11px', color: '#6B6B7B', marginLeft: '8px' }}>
+                <span style={{ fontSize: '16px', fontWeight: 700, color: '#FAF5EB' }}>EcoTrack</span>
+                <span style={{ fontSize: '11px', color: '#4B5E53', marginLeft: '8px' }}>
                   Next-Gen E-Waste Platform
                 </span>
               </div>
@@ -1476,15 +1476,15 @@ export const Landing: React.FC = () => {
             <div>© 2026 EcoTrack Systems Inc. All rights reserved. Zero landfill commitment.</div>
 
             <div style={{ display: 'flex', gap: '20px' }}>
-              <Link to="/login" style={{ color: '#A0A0B0', textDecoration: 'none' }}>
+              <Link to="/login" style={{ color: '#A7C4B5', textDecoration: 'none' }}>
                 Sign in
               </Link>
-              <Link to="/register" style={{ color: '#A0A0B0', textDecoration: 'none' }}>
+              <Link to="/register" style={{ color: '#A7C4B5', textDecoration: 'none' }}>
                 Register
               </Link>
-              <span style={{ cursor: 'pointer', color: '#6B6B7B' }}>Privacy Policy</span>
-              <span style={{ cursor: 'pointer', color: '#6B6B7B' }}>Terms of Service</span>
-              <span style={{ cursor: 'pointer', color: '#6B6B7B' }}>ESG Documentation</span>
+              <span style={{ cursor: 'pointer', color: '#4B5E53' }}>Privacy Policy</span>
+              <span style={{ cursor: 'pointer', color: '#4B5E53' }}>Terms of Service</span>
+              <span style={{ cursor: 'pointer', color: '#4B5E53' }}>ESG Documentation</span>
             </div>
           </div>
         </div>

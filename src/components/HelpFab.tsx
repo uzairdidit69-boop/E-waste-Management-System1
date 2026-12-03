@@ -76,8 +76,8 @@ export const HelpFab: React.FC = () => {
     fontSize: '13px',
     borderRadius: '12px',
     border: '1px solid rgba(11,11,20,0.1)',
-    background: '#F5F6FA',
-    color: '#0B0B14',
+    background: '#F2EADF',
+    color: '#0B2418',
     fontFamily: 'inherit',
     outline: 'none',
     transition: 'border-color 160ms, background 160ms',
@@ -103,8 +103,8 @@ export const HelpFab: React.FC = () => {
           borderRadius: '50%',
           display: 'grid',
           placeItems: 'center',
-          background: '#FFA05A',
-          color: '#0B0B14',
+          background: '#FF6B35',
+          color: '#0B2418',
           border: 'none',
           cursor: 'pointer',
           boxShadow: isOpen
@@ -149,7 +149,7 @@ export const HelpFab: React.FC = () => {
             border: '1px solid rgba(11,11,20,0.08)',
             boxShadow: '0 24px 64px rgba(11,11,20,0.18)',
             zIndex: 999,
-            color: '#0B0B14',
+            color: '#0B2418',
             overflow: 'hidden',
             animation: 'fabPopIn 0.2s cubic-bezier(0.22,1,0.36,1)',
           }}
@@ -176,7 +176,7 @@ export const HelpFab: React.FC = () => {
           >
             <div>
               <h3 style={{ fontSize: '16px', fontWeight: 700, margin: 0 }}>EcoTrack Support</h3>
-              <p style={{ fontSize: '12px', color: '#6B6B7B', margin: '2px 0 0' }}>
+              <p style={{ fontSize: '12px', color: '#4B5E53', margin: '2px 0 0' }}>
                 Fast assistance for pickups & recycling
               </p>
             </div>
@@ -192,7 +192,7 @@ export const HelpFab: React.FC = () => {
                 justifyContent: 'center',
                 background: 'transparent',
                 border: 'none',
-                color: '#6B6B7B',
+                color: '#4B5E53',
                 cursor: 'pointer',
                 transition: 'background 140ms',
                 WebkitTapHighlightColor: 'transparent',
@@ -221,9 +221,9 @@ export const HelpFab: React.FC = () => {
                   gap: '10px',
                 }}
               >
-                <CheckCircle2 size={40} style={{ color: '#1F4BFF' }} />
+                <CheckCircle2 size={40} style={{ color: '#16A34A' }} />
                 <div style={{ fontWeight: 700, fontSize: '15px' }}>Message Sent!</div>
-                <p style={{ fontSize: '12px', color: '#6B6B7B' }}>
+                <p style={{ fontSize: '12px', color: '#4B5E53' }}>
                   Our dispatch team will respond within 15 minutes.
                 </p>
               </div>
@@ -251,12 +251,12 @@ export const HelpFab: React.FC = () => {
                     onChange={(e) => setFormData({ ...formData, name: e.target.value })}
                     style={inputStyle}
                     onFocus={(e) => {
-                      (e.currentTarget as HTMLElement).style.borderColor = '#1F4BFF'
-                      ;(e.currentTarget as HTMLElement).style.background = '#FFFFFF'
+                      (e.currentTarget as HTMLElement).style.borderColor = '#16A34A'
+                      ;(e.currentTarget as HTMLElement).style.background = '#FAF5EB'
                     }}
                     onBlur={(e) => {
                       (e.currentTarget as HTMLElement).style.borderColor = 'rgba(11,11,20,0.1)'
-                      ;(e.currentTarget as HTMLElement).style.background = '#F5F6FA'
+                      ;(e.currentTarget as HTMLElement).style.background = '#F2EADF'
                     }}
                   />
                 </div>
@@ -280,12 +280,12 @@ export const HelpFab: React.FC = () => {
                     onChange={(e) => setFormData({ ...formData, email: e.target.value })}
                     style={inputStyle}
                     onFocus={(e) => {
-                      (e.currentTarget as HTMLElement).style.borderColor = '#1F4BFF'
-                      ;(e.currentTarget as HTMLElement).style.background = '#FFFFFF'
+                      (e.currentTarget as HTMLElement).style.borderColor = '#16A34A'
+                      ;(e.currentTarget as HTMLElement).style.background = '#FAF5EB'
                     }}
                     onBlur={(e) => {
                       (e.currentTarget as HTMLElement).style.borderColor = 'rgba(11,11,20,0.1)'
-                      ;(e.currentTarget as HTMLElement).style.background = '#F5F6FA'
+                      ;(e.currentTarget as HTMLElement).style.background = '#F2EADF'
                     }}
                   />
                 </div>
@@ -306,7 +306,7 @@ export const HelpFab: React.FC = () => {
                     onChange={(e) => setFormData({ ...formData, query: e.target.value })}
                     style={{ ...inputStyle, appearance: 'none' }}
                     onFocus={(e) => {
-                      (e.currentTarget as HTMLElement).style.borderColor = '#1F4BFF'
+                      (e.currentTarget as HTMLElement).style.borderColor = '#16A34A'
                     }}
                     onBlur={(e) => {
                       (e.currentTarget as HTMLElement).style.borderColor = 'rgba(11,11,20,0.1)'
@@ -338,12 +338,12 @@ export const HelpFab: React.FC = () => {
                     onChange={(e) => setFormData({ ...formData, message: e.target.value })}
                     style={{ ...inputStyle, resize: 'vertical', minHeight: '72px' }}
                     onFocus={(e) => {
-                      (e.currentTarget as HTMLElement).style.borderColor = '#1F4BFF'
-                      ;(e.currentTarget as HTMLElement).style.background = '#FFFFFF'
+                      (e.currentTarget as HTMLElement).style.borderColor = '#16A34A'
+                      ;(e.currentTarget as HTMLElement).style.background = '#FAF5EB'
                     }}
                     onBlur={(e) => {
                       (e.currentTarget as HTMLElement).style.borderColor = 'rgba(11,11,20,0.1)'
-                      ;(e.currentTarget as HTMLElement).style.background = '#F5F6FA'
+                      ;(e.currentTarget as HTMLElement).style.background = '#F2EADF'
                     }}
                   />
                 </div>
@@ -359,8 +359,8 @@ export const HelpFab: React.FC = () => {
                     width: '100%',
                     height: '42px',
                     borderRadius: '999px',
-                    background: '#1F4BFF',
-                    color: '#FFFFFF',
+                    background: '#16A34A',
+                    color: '#FAF5EB',
                     fontWeight: 700,
                     fontSize: '13px',
                     border: 'none',
@@ -371,10 +371,10 @@ export const HelpFab: React.FC = () => {
                     marginTop: '4px',
                   }}
                   onMouseEnter={(e) => {
-                    (e.currentTarget as HTMLElement).style.background = '#1236C9'
+                    (e.currentTarget as HTMLElement).style.background = '#15803D'
                   }}
                   onMouseLeave={(e) => {
-                    (e.currentTarget as HTMLElement).style.background = '#1F4BFF'
+                    (e.currentTarget as HTMLElement).style.background = '#16A34A'
                   }}
                   onPointerUp={(e) => {
                     (e.currentTarget as HTMLElement).style.transform = 'scale(1)'

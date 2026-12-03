@@ -81,10 +81,10 @@ export const Layout: React.FC = () => {
             marginBottom: '8px',
           }}
         >
-          <div style={{ fontWeight: 600, color: '#FFFFFF', wordBreak: 'break-all' }}>{user.email}</div>
+          <div style={{ fontWeight: 600, color: '#FAF5EB', wordBreak: 'break-all' }}>{user.email}</div>
           <div
             style={{
-              color: '#FFA05A',
+              color: '#FF6B35',
               fontSize: '11px',
               fontWeight: 700,
               textTransform: 'uppercase',
@@ -105,7 +105,7 @@ export const Layout: React.FC = () => {
             width: '100%',
             textAlign: 'left',
             cursor: 'pointer',
-            color: '#A0A0B0',
+            color: '#A7C4B5',
           }}
           onClick={logout}
         >

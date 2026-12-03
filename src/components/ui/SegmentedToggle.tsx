@@ -42,10 +42,10 @@ export const SegmentedToggle: React.FC<SegmentedToggleProps> = ({
               fontWeight: 600,
               borderRadius: 'var(--r-pill)',
               backgroundColor: isActive ? 'var(--electric-blue)' : 'transparent',
-              color: isActive ? '#FFFFFF' : 'var(--midnight)',
+              color: isActive ? '#FAF5EB' : 'var(--midnight)',
               border: 'none',
               cursor: 'pointer',
-              boxShadow: isActive ? '0 2px 8px rgba(31, 75, 255, 0.35)' : 'none',
+              boxShadow: isActive ? '0 2px 8px rgba(22, 163, 74, 0.35)' : 'none',
               transition: 'all var(--dur-fast) var(--ease)',
             }}
           >

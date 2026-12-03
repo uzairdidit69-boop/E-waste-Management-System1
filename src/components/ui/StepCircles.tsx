@@ -46,7 +46,7 @@ export const StepCircles: React.FC<StepCirclesProps> = ({
               border: '1px solid rgba(255, 255, 255, 0.9)',
               backgroundColor: isActive ? 'rgba(255, 255, 255, 0.2)' : 'transparent',
               opacity: isActive || isPast ? 1 : 0.4,
-              color: '#FFFFFF',
+              color: '#FAF5EB',
               display: 'inline-flex',
               alignItems: 'center',
               gap: '6px',

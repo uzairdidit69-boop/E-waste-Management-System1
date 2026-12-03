@@ -28,7 +28,7 @@ export const PhoneMockup: React.FC<PhoneMockupProps> = ({
         maxWidth: '90vw',
         height: '650px',
         borderRadius: '50px',
-        background: isLight ? '#E5E7EB' : '#15151F',
+        background: isLight ? '#E5E7EB' : '#133826',
         padding: '11px',
         boxShadow:
           '0 25px 70px -12px rgba(0, 0, 0, 0.45), 0 0 0 1px rgba(255, 255, 255, 0.12), inset 0 0 0 2px rgba(255, 255, 255, 0.08)',
@@ -91,11 +91,11 @@ export const PhoneMockup: React.FC<PhoneMockupProps> = ({
           height: '100%',
           borderRadius: '40px',
           overflow: 'hidden',
-          background: '#FFFFFF',
+          background: '#FAF5EB',
           display: 'flex',
           flexDirection: 'column',
           position: 'relative',
-          color: '#0B0B14',
+          color: '#0B2418',
           boxShadow: 'inset 0 0 0 1px rgba(0, 0, 0, 0.08)',
           ...screenStyle,
         }}
@@ -124,7 +124,7 @@ export const PhoneMockup: React.FC<PhoneMockupProps> = ({
               style={{
                 width: '80px',
                 height: '22px',
-                background: '#0B0B14',
+                background: '#0B2418',
                 borderRadius: '14px',
                 position: 'absolute',
                 left: '50%',
@@ -199,7 +199,7 @@ export const PhoneMockup: React.FC<PhoneMockupProps> = ({
             style={{
               width: '100px',
               height: '4px',
-              background: '#0B0B14',
+              background: '#0B2418',
               borderRadius: '2px',
               opacity: 0.3,
             }}

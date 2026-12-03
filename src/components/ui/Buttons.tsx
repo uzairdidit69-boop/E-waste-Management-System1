@@ -14,7 +14,7 @@ const baseStyles = `
   transition-all duration-[180ms] ease-[cubic-bezier(0.22,1,0.36,1)]
   rounded-[999px] cursor-pointer disabled:opacity-50 disabled:cursor-not-allowed
   active:scale-[0.97] focus-visible:outline-none focus-visible:ring-2
-  focus-visible:ring-[#FFA05A] focus-visible:ring-offset-2
+  focus-visible:ring-[#FF6B35] focus-visible:ring-offset-2
 `
 
 const sizeStyles = {
@@ -33,13 +33,13 @@ export const PrimaryPill: React.FC<ButtonProps> = ({
 }) => {
   return (
     <button
-      className={`group ${baseStyles} ${sizeStyles[size]} bg-white text-[#0B0B14] hover:bg-[#F0F2F8] hover:-translate-y-[1px] shadow-sm ${className}`}
+      className={`group ${baseStyles} ${sizeStyles[size]} bg-white text-[#0B2418] hover:bg-[#F0F2F8] hover:-translate-y-[1px] shadow-sm ${className}`}
       style={{
         height: size === 'lg' ? '52px' : size === 'sm' ? '38px' : '46px',
         borderRadius: 'var(--r-pill)',
         fontWeight: 600,
-        backgroundColor: '#FFFFFF',
-        color: '#0B0B14',
+        backgroundColor: '#FAF5EB',
+        color: '#0B2418',
         border: 'none',
         display: 'inline-flex',
         alignItems: 'center',
@@ -74,13 +74,13 @@ export const BrandPill: React.FC<ButtonProps> = ({
 }) => {
   return (
     <button
-      className={`group ${baseStyles} ${sizeStyles[size]} bg-[#1F4BFF] text-white hover:bg-[#1236C9] hover:-translate-y-[1px] shadow-md ${className}`}
+      className={`group ${baseStyles} ${sizeStyles[size]} bg-[#16A34A] text-white hover:bg-[#15803D] hover:-translate-y-[1px] shadow-md ${className}`}
       style={{
         height: size === 'lg' ? '52px' : size === 'sm' ? '38px' : '46px',
         borderRadius: 'var(--r-pill)',
         fontWeight: 600,
-        backgroundColor: '#1F4BFF',
-        color: '#FFFFFF',
+        backgroundColor: '#16A34A',
+        color: '#FAF5EB',
         border: 'none',
         display: 'inline-flex',
         alignItems: 'center',
@@ -115,13 +115,13 @@ export const AccentPill: React.FC<ButtonProps> = ({
 }) => {
   return (
     <button
-      className={`group ${baseStyles} ${sizeStyles[size]} bg-[#FFA05A] text-[#0B0B14] hover:bg-[#ff9142] hover:-translate-y-[1px] shadow-sm ${className}`}
+      className={`group ${baseStyles} ${sizeStyles[size]} bg-[#FF6B35] text-[#0B2418] hover:bg-[#ff9142] hover:-translate-y-[1px] shadow-sm ${className}`}
       style={{
         height: size === 'lg' ? '52px' : size === 'sm' ? '38px' : '46px',
         borderRadius: 'var(--r-pill)',
         fontWeight: 600,
-        backgroundColor: '#FFA05A',
-        color: '#0B0B14',
+        backgroundColor: '#FF6B35',
+        color: '#0B2418',
         border: 'none',
         display: 'inline-flex',
         alignItems: 'center',
@@ -162,7 +162,7 @@ export const GhostPill: React.FC<ButtonProps> = ({
         borderRadius: 'var(--r-pill)',
         fontWeight: 600,
         backgroundColor: 'transparent',
-        color: '#FFFFFF',
+        color: '#FAF5EB',
         border: '1px solid rgba(255, 255, 255, 0.4)',
         display: 'inline-flex',
         alignItems: 'center',
@@ -200,7 +200,7 @@ export const RoundIconButton: React.FC<RoundIconProps> = ({
   icon,
   size = 44,
   bg = 'rgba(255, 255, 255, 0.12)',
-  color = '#FFFFFF',
+  color = '#FAF5EB',
   ariaLabel,
   className = '',
   ...props
@@ -249,18 +249,18 @@ export const TileIconButton: React.FC<TileIconProps> = ({
   className = '',
   'aria-label': ariaLabel,
 }) => {
-  let resolvedBg = bg || '#1F4BFF'
-  let resolvedColor = color || '#FFFFFF'
+  let resolvedBg = bg || '#16A34A'
+  let resolvedColor = color || '#FAF5EB'
 
   if (variant === 'cantaloupe') {
-    resolvedBg = '#FFA05A'
-    resolvedColor = '#0B0B14' // Contrast rule: Midnight on Cantaloupe
+    resolvedBg = '#FF6B35'
+    resolvedColor = '#0B2418' // Contrast rule: Midnight on Cantaloupe
   } else if (variant === 'blue') {
-    resolvedBg = '#1F4BFF'
-    resolvedColor = '#FFFFFF'
+    resolvedBg = '#16A34A'
+    resolvedColor = '#FAF5EB'
   } else if (variant === 'midnight') {
-    resolvedBg = '#0B0B14'
-    resolvedColor = '#FFFFFF'
+    resolvedBg = '#0B2418'
+    resolvedColor = '#FAF5EB'
   }
 
   return (
