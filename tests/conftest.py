@@ -103,3 +103,45 @@ async def create_user_direct(
     token = create_access_token({"sub": str(user.id), "role": user.role.value})
     return user, token
 
+
+def build_register_payload(
+    email: str,
+    role: str = "requester",
+    password: str = "Secure123!",
+    **overrides,
+) -> dict:
+    """Build a valid role-specific registration payload for tests."""
+    payload: dict = {"email": email, "password": password, "role": role}
+    if role == "requester":
+        payload.update(
+            {
+                "full_name": "Test Requester",
+                "phone_number": "+923001234567",
+                "address": "123 Green Street",
+                "city": "Karachi",
+            }
+        )
+    elif role == "collector":
+        payload.update(
+            {
+                "full_name": "Test Collector",
+                "phone_number": "+923219876543",
+                "vehicle_info": "Eco Van LEA-101",
+                "employee_or_license_number": "COL-101",
+            }
+        )
+    elif role == "recycler":
+        slug = email.split("@")[0].replace(".", "_")
+        payload.update(
+            {
+                "institute_name": f"EcoRecycle {slug}",
+                "registration_number": f"REG-{slug}",
+                "institute_address": "Plot 9, Industrial Zone",
+                "contact_phone": "+922135550199",
+                "accreditation_or_license_details": "ISO 14001",
+                "description": "Certified processing center",
+            }
+        )
+    payload.update(overrides)
+    return payload
+

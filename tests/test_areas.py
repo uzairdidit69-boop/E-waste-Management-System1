@@ -6,11 +6,12 @@ from httpx import AsyncClient
 from sqlalchemy.ext.asyncio import AsyncSession
 
 from app.models.users import UserRole
-from tests.conftest import create_user_direct
+from tests.conftest import build_register_payload, create_user_direct
 
 
 async def _register_login(client: AsyncClient, email: str, role: str = "requester") -> str:
-    await client.post("/api/auth/register", json={"email": email, "password": "Secure123", "role": role})
+    payload = build_register_payload(email, role=role, password="Secure123")
+    await client.post("/api/auth/register", json=payload)
     resp = await client.post("/api/auth/login", json={"email": email, "password": "Secure123"})
     return resp.json()["access_token"]
 

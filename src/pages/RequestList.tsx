@@ -1,7 +1,7 @@
 // src/pages/RequestList.tsx
 import React, { useState, useEffect } from 'react'
 import { Link } from 'react-router-dom'
-import type { PickupRequest, Area, RequestStatus } from '../types'
+import type { PickupRequest, Area, RecyclerInfo, RequestStatus } from '../types'
 import { useAuth } from '../context/useAuth'
 import { apiFetch } from '../lib/api'
 import { useToast } from '../lib/toast'
@@ -14,21 +14,29 @@ export const RequestList: React.FC = () => {
   const toast = useToast()
   const [requests, setRequests] = useState<PickupRequest[]>([])
   const [areas, setAreas] = useState<Area[]>([])
+  const [recyclers, setRecyclers] = useState<RecyclerInfo[]>([])
+  const [selectedRecyclers, setSelectedRecyclers] = useState<Record<number, string>>({})
   const [loading, setLoading] = useState<boolean>(true)
   const [updatingId, setUpdatingId] = useState<number | null>(null)
   const [error, setError] = useState<string>('')
+
+  const canAcceptOrComplete = user?.role === 'collector' || user?.role === 'admin'
+  const canCancel = user?.role === 'requester' || user?.role === 'admin'
+  const canDelete = user?.role === 'admin'
 
   useEffect(() => {
     let active = true
     const fetchData = async () => {
       try {
-        const [reqData, areaData] = await Promise.all([
+        const [reqData, areaData, recyclerData] = await Promise.all([
           apiFetch<PickupRequest[]>('/api/pickup-requests?limit=100'),
           apiFetch<Area[]>('/api/areas?limit=100'),
+          canAcceptOrComplete ? apiFetch<RecyclerInfo[]>('/api/recyclers?limit=100') : Promise.resolve([]),
         ])
         if (active) {
           setRequests(reqData)
           setAreas(areaData)
+          setRecyclers(recyclerData)
         }
       } catch (err: unknown) {
         if (active) {
@@ -44,7 +52,7 @@ export const RequestList: React.FC = () => {
     return () => {
       active = false
     }
-  }, [toast])
+  }, [canAcceptOrComplete, toast])
 
   const areaName = (id: number) => areas.find(a => a.id === id)?.name ?? `Area #${id}`
 
@@ -52,9 +60,14 @@ export const RequestList: React.FC = () => {
     setUpdatingId(id)
     setError('')
     try {
+      const payload: { status: RequestStatus; recycler_id?: number } = { status }
+      const chosenRecycler = selectedRecyclers[id] ?? (recyclers[0] ? String(recyclers[0].id) : '')
+      if (status === 'completed' && chosenRecycler) {
+        payload.recycler_id = Number(chosenRecycler)
+      }
       const updated = await apiFetch<PickupRequest>(`/api/pickup-requests/${id}`, {
         method: 'PATCH',
-        body: JSON.stringify({ status }),
+        body: JSON.stringify(payload),
       })
       setRequests(prev => prev.map(r => (r.id === id ? updated : r)))
       haptics.success()
@@ -88,11 +101,6 @@ export const RequestList: React.FC = () => {
       setUpdatingId(null)
     }
   }
-
-  const canAcceptOrComplete = user?.role === 'collector' || user?.role === 'admin'
-  const canCancel = user?.role === 'requester' || user?.role === 'admin'
-  const canDelete = user?.role === 'admin'
-  const hasActions = canAcceptOrComplete || canCancel || canDelete
 
   if (loading) {
     return (
@@ -128,7 +136,7 @@ export const RequestList: React.FC = () => {
 
       {error && <div className="alert error">⚠ {error}</div>}
 
-      <div className="table-card">
+      <div className="table-card" style={{ overflowX: 'auto' }}>
         {requests.length === 0 ? (
           <div className="empty-state">
             <IconPackage />
@@ -146,36 +154,104 @@ export const RequestList: React.FC = () => {
                 <th>#ID</th>
                 <th>Area</th>
                 <th>Status</th>
-                <th>Requested</th>
+                <th>Requester</th>
+                <th>Collector</th>
+                <th>Recycler</th>
                 <th>Description</th>
-                {hasActions && <th>Actions</th>}
+                <th>Actions</th>
               </tr>
             </thead>
             <tbody>
               {requests.map(r => (
                 <tr key={r.id}>
-                  <td style={{ color: 'var(--color-text-muted)' }}>#{r.id}</td>
+                  <td>
+                    <Link to={`/requests/${r.id}`} style={{ fontWeight: 600, color: 'var(--color-primary)', textDecoration: 'none' }}>
+                      #{r.id}
+                    </Link>
+                  </td>
                   <td>{areaName(r.area_id)}</td>
                   <td><span className={`badge ${r.status}`}>{r.status}</span></td>
-                  <td style={{ color: 'var(--color-text-muted)' }}>
-                    {new Date(r.requested_at).toLocaleDateString()}
+                  <td style={{ fontSize: 13 }}>
+                    <div style={{ fontWeight: 600 }}>{r.requester?.full_name ?? r.requester?.email ?? '—'}</div>
+                    {r.requester?.phone_number && (
+                      <div style={{ color: 'var(--color-text-muted)' }}>{r.requester.phone_number}</div>
+                    )}
+                    {(r.requester?.address || r.requester?.city) && (
+                      <div style={{ color: 'var(--color-text-muted)' }}>
+                        {[r.requester.address, r.requester.city].filter(Boolean).join(', ')}
+                      </div>
+                    )}
+                  </td>
+                  <td style={{ fontSize: 13 }}>
+                    {r.collector ? (
+                      <>
+                        <div style={{ fontWeight: 600 }}>
+                          {r.collector.full_name ?? `Collector #${r.collector.user_id}`}
+                        </div>
+                        <div style={{ color: 'var(--color-text-muted)' }}>
+                          ID #{r.collector.user_id} · {r.collector.role}
+                        </div>
+                        {r.collector.phone_number && (
+                          <div style={{ color: 'var(--color-text-muted)' }}>{r.collector.phone_number}</div>
+                        )}
+                        {r.collector.vehicle_info && (
+                          <div style={{ color: 'var(--color-text-muted)' }}>{r.collector.vehicle_info}</div>
+                        )}
+                      </>
+                    ) : (
+                      <span style={{ color: 'var(--color-text-muted)' }}>Not assigned yet</span>
+                    )}
+                  </td>
+                  <td style={{ fontSize: 13 }}>
+                    {r.recycler ? (
+                      <>
+                        <div style={{ fontWeight: 600 }}>{r.recycler.institute_name ?? '—'}</div>
+                        <div style={{ color: 'var(--color-text-muted)' }}>{r.recycler.registration_number ?? '—'}</div>
+                        {r.recycler.contact_phone && (
+                          <div style={{ color: 'var(--color-text-muted)' }}>{r.recycler.contact_phone}</div>
+                        )}
+                      </>
+                    ) : (
+                      <span style={{ color: 'var(--color-text-muted)' }}>Not assigned yet</span>
+                    )}
                   </td>
                   <td style={{ color: 'var(--color-text-muted)' }}>{r.description ?? '—'}</td>
-                  {hasActions && (
-                    <td>
-                      <div style={{ display: 'inline-flex', gap: 6, alignItems: 'center' }}>
-                        {canAcceptOrComplete && r.status === 'pending' && (
-                          <Button
-                            variant="ghost"
-                            size="sm"
-                            loading={updatingId === r.id}
-                            onClick={() => handleStatusChange(r.id, 'accepted')}
-                          >
-                            Accept
-                          </Button>
-                        )}
+                  <td>
+                    <div style={{ display: 'inline-flex', gap: 6, alignItems: 'center', flexWrap: 'wrap' }}>
+                      <Link to={`/requests/${r.id}`} className="btn btn-ghost btn-sm" style={{ textDecoration: 'none' }}>
+                        Details
+                      </Link>
 
-                        {canAcceptOrComplete && r.status === 'accepted' && (
+                      {canAcceptOrComplete && r.status === 'pending' && (
+                        <Button
+                          variant="ghost"
+                          size="sm"
+                          loading={updatingId === r.id}
+                          onClick={() => handleStatusChange(r.id, 'accepted')}
+                        >
+                          Accept
+                        </Button>
+                      )}
+
+                      {canAcceptOrComplete && r.status === 'accepted' && (
+                        <>
+                          <select
+                            aria-label={`Select recycler for request ${r.id}`}
+                            className="form-input form-select"
+                            style={{ minWidth: 160, padding: '4px 8px', fontSize: 12 }}
+                            value={selectedRecyclers[r.id] ?? (recyclers[0] ? String(recyclers[0].id) : '')}
+                            onChange={e =>
+                              setSelectedRecyclers(prev => ({ ...prev, [r.id]: e.target.value }))
+                            }
+                          >
+                            <option value="">No recycler</option>
+                            {recyclers.map(rec => (
+                              <option key={rec.id} value={String(rec.id)}>
+                                {rec.institute_name || `Recycler #${rec.id}`}
+                                {rec.registration_number ? ` (${rec.registration_number})` : ''}
+                              </option>
+                            ))}
+                          </select>
                           <Button
                             variant="primary"
                             size="sm"
@@ -184,33 +260,33 @@ export const RequestList: React.FC = () => {
                           >
                             Complete
                           </Button>
-                        )}
+                        </>
+                      )}
 
-                        {canCancel && (r.status === 'pending' || (user?.role === 'admin' && r.status === 'accepted')) && (
-                          <Button
-                            variant="ghost"
-                            size="sm"
-                            style={{ color: 'var(--color-danger)' }}
-                            disabled={updatingId === r.id}
-                            onClick={() => handleStatusChange(r.id, 'cancelled')}
-                          >
-                            Cancel
-                          </Button>
-                        )}
+                      {canCancel && (r.status === 'pending' || (user?.role === 'admin' && r.status === 'accepted')) && (
+                        <Button
+                          variant="ghost"
+                          size="sm"
+                          style={{ color: 'var(--color-danger)' }}
+                          disabled={updatingId === r.id}
+                          onClick={() => handleStatusChange(r.id, 'cancelled')}
+                        >
+                          Cancel
+                        </Button>
+                      )}
 
-                        {canDelete && (
-                          <Button
-                            variant="danger"
-                            size="sm"
-                            loading={updatingId === r.id}
-                            onClick={() => handleDelete(r.id)}
-                          >
-                            Delete
-                          </Button>
-                        )}
-                      </div>
-                    </td>
-                  )}
+                      {canDelete && (
+                        <Button
+                          variant="danger"
+                          size="sm"
+                          loading={updatingId === r.id}
+                          onClick={() => handleDelete(r.id)}
+                        >
+                          Delete
+                        </Button>
+                      )}
+                    </div>
+                  </td>
                 </tr>
               ))}
             </tbody>

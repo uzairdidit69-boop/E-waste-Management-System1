@@ -9,6 +9,7 @@ import { RegisterPage } from './pages/RegisterPage'
 import { Dashboard } from './pages/Dashboard'
 import { RequestList } from './pages/RequestList'
 import { RequestForm } from './pages/RequestForm'
+import { RequestDetail } from './pages/RequestDetail'
 import { AreaManager } from './pages/AreaManager'
 import { PillNav } from './components/PillNav'
 import { HelpFab } from './components/HelpFab'
@@ -39,6 +40,7 @@ export default function App() {
             >
               <Route path="/dashboard" element={<Dashboard />} />
               <Route path="/requests" element={<RequestList />} />
+              <Route path="/requests/:id" element={<RequestDetail />} />
               <Route
                 path="/requests/new"
                 element={

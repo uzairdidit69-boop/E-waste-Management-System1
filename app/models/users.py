@@ -5,7 +5,7 @@ Password is stored as a hashed string (argon2). Email is stored lower‑cased an
 """
 
 import enum
-from sqlalchemy import Column, Integer, String, Boolean, DateTime, Enum as SAEnum, ForeignKey, func
+from sqlalchemy import Column, Integer, String, Boolean, DateTime, Enum as SAEnum, ForeignKey, Text, func
 from .base import Base
 
 class UserRole(str, enum.Enum):
@@ -27,6 +27,25 @@ class User(Base):
     )
     is_active = Column(Boolean, nullable=False, default=True)
     area_id = Column(Integer, ForeignKey("areas.id"), nullable=True)
+
+    # Requester & Collector shared identity / contact fields
+    full_name = Column(String(150), nullable=True)
+    phone_number = Column(String(20), nullable=True)
+    address = Column(String(255), nullable=True)
+    city = Column(String(100), nullable=True)
+
+    # Collector-specific fields
+    vehicle_info = Column(String(150), nullable=True)
+    employee_or_license_number = Column(String(100), nullable=True)
+
+    # Recycler-specific fields
+    institute_name = Column(String(200), nullable=True)
+    registration_number = Column(String(100), nullable=True, unique=True, index=True)
+    institute_address = Column(String(255), nullable=True)
+    contact_phone = Column(String(20), nullable=True)
+    accreditation_or_license_details = Column(String(255), nullable=True)
+    description = Column(Text, nullable=True)
+
     created_at = Column(DateTime(timezone=True), server_default=func.now(), nullable=False)
     updated_at = Column(DateTime(timezone=True), onupdate=func.now())
 

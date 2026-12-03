@@ -2,18 +2,23 @@
 import React, { useState, useEffect } from 'react'
 import { useNavigate, Link } from 'react-router-dom'
 import type { Area, PickupRequest } from '../types'
+import { useAuth } from '../context/useAuth'
 import { apiFetch } from '../lib/api'
 import { useToast } from '../lib/toast'
 import { haptics } from '../lib/haptics'
 import { IconPlus } from '../components/Icons'
 import { Button } from '../components/ui/Button'
 
+const PHONE_REGEX = /^\+?\d{10,15}$/
+
 export const RequestForm: React.FC = () => {
+  const { user } = useAuth()
   const navigate = useNavigate()
   const toast = useToast()
   const [areas, setAreas] = useState<Area[]>([])
   const [selectedArea, setSelectedArea] = useState<string>('')
   const [customLocation, setCustomLocation] = useState<string>('')
+  const [contactPhone, setContactPhone] = useState<string>(user?.phone_number ?? '')
   const [description, setDescription] = useState<string>('')
   const [loadingAreas, setLoadingAreas] = useState<boolean>(true)
   const [submitting, setSubmitting] = useState<boolean>(false)
@@ -58,16 +63,24 @@ export const RequestForm: React.FC = () => {
       toast.warning(msg)
       return
     }
+    if (contactPhone.trim() && !PHONE_REGEX.test(contactPhone.trim())) {
+      const msg = 'Contact phone must be 10–15 digits (optional leading +)'
+      setError(msg)
+      toast.warning(msg)
+      return
+    }
     setError('')
     setSubmitting(true)
     try {
       const payload = isCustom
         ? {
             custom_location: customLocation.trim(),
+            contact_phone: contactPhone.trim() || null,
             description: description.trim() || null,
           }
         : {
             area_id: Number(selectedArea),
+            contact_phone: contactPhone.trim() || null,
             description: description.trim() || null,
           }
       await apiFetch<PickupRequest>('/api/pickup-requests', {
@@ -107,6 +120,43 @@ export const RequestForm: React.FC = () => {
         {error && <div className="alert error">⚠ {error}</div>}
 
         <form onSubmit={handleSubmit}>
+          {user && (
+            <div
+              style={{
+                display: 'grid',
+                gridTemplateColumns: 'repeat(auto-fit, minmax(220px, 1fr))',
+                gap: 12,
+                marginBottom: 16,
+                padding: 14,
+                borderRadius: 10,
+                background: 'var(--color-surface-subtle, rgba(0,0,0,0.03))',
+                border: '1px solid var(--color-border)',
+              }}
+            >
+              <div>
+                <label className="form-label" htmlFor="new-req-requester-name">Requester Name</label>
+                <input
+                  id="new-req-requester-name"
+                  className="form-input"
+                  value={user.full_name || user.email}
+                  readOnly
+                  disabled
+                />
+              </div>
+              <div>
+                <label className="form-label" htmlFor="new-req-contact-phone">Pickup Contact Phone</label>
+                <input
+                  id="new-req-contact-phone"
+                  className="form-input"
+                  type="tel"
+                  value={contactPhone}
+                  onChange={e => setContactPhone(e.target.value)}
+                  placeholder="e.g. +923001234567"
+                />
+              </div>
+            </div>
+          )}
+
           <div className="form-group">
             <label className="form-label" htmlFor="new-req-area">Service Area</label>
             <select

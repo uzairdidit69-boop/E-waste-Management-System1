@@ -6,15 +6,14 @@ from httpx import AsyncClient
 from sqlalchemy.ext.asyncio import AsyncSession
 
 from app.models.users import UserRole
-from tests.conftest import create_user_direct
+from tests.conftest import build_register_payload, create_user_direct
 
 
-async def _register_login(client: AsyncClient, email: str, role: str = "requester") -> str:
+async def _register_login(client: AsyncClient, email: str, role: str = "requester", **overrides) -> str:
     """Register and immediately login a user; returns the JWT."""
-    await client.post(
-        "/api/auth/register",
-        json={"email": email, "password": "Secure123!", "role": role},
-    )
+    payload = build_register_payload(email, role=role, password="Secure123!", **overrides)
+    reg_resp = await client.post("/api/auth/register", json=payload)
+    assert reg_resp.status_code == 201, reg_resp.text
     resp = await client.post(
         "/api/auth/login",
         json={"email": email, "password": "Secure123!"},
@@ -449,3 +448,119 @@ async def test_create_pickup_request_requires_location(client: AsyncClient):
         headers={"Authorization": f"Bearer {req_token}"},
     )
     assert resp.status_code == 422
+
+
+@pytest.mark.asyncio
+async def test_nested_party_details_and_privacy_rules(client: AsyncClient, db_session: AsyncSession):
+    """Verify nested requester/collector/recycler info and server-side privacy rules."""
+    _, admin_token = await create_user_direct(db_session, "pr_admin_priv@example.com", UserRole.ADMIN)
+    area_id = await _create_area(client, admin_token, "Privacy Zone")
+
+    req1_token = await _register_login(
+        client,
+        "req1_priv@example.com",
+        "requester",
+        full_name="Ayesha Requester",
+        phone_number="+923001112233",
+        address="House 7, Street 2",
+        city="Karachi",
+    )
+    req2_token = await _register_login(client, "req2_priv@example.com", "requester")
+    col1_token = await _register_login(
+        client,
+        "col1_priv@example.com",
+        "collector",
+        full_name="Bilal Collector",
+        phone_number="+923214445566",
+        vehicle_info="Suzuki Pickup LEA-4821",
+    )
+    col2_token = await _register_login(client, "col2_priv@example.com", "collector")
+    rec_token = await _register_login(
+        client,
+        "rec_priv@example.com",
+        "recycler",
+        institute_name="GreenCycle Ltd",
+        registration_number="EPA-PRIV-001",
+    )
+
+    # 1. Requester creates request -> sees own requester details, collector/recycler are None
+    create_resp = await client.post(
+        "/api/pickup-requests",
+        json={"area_id": area_id, "description": "2 broken laptops"},
+        headers={"Authorization": f"Bearer {req1_token}"},
+    )
+    assert create_resp.status_code == 201
+    pr_data = create_resp.json()
+    pr_id = pr_data["id"]
+    assert pr_data["requester"]["full_name"] == "Ayesha Requester"
+    assert pr_data["requester"]["phone_number"] == "+923001112233"
+    assert pr_data["collector"] is None
+    assert pr_data["recycler"] is None
+
+    # Another requester cannot view req1's request (403)
+    other_req_get = await client.get(
+        f"/api/pickup-requests/{pr_id}",
+        headers={"Authorization": f"Bearer {req2_token}"},
+    )
+    assert other_req_get.status_code == 403
+
+    # Collector 1 sees pending requester phone/address
+    pending_get = await client.get(
+        f"/api/pickup-requests/{pr_id}",
+        headers={"Authorization": f"Bearer {col1_token}"},
+    )
+    assert pending_get.status_code == 200
+    assert pending_get.json()["requester"]["phone_number"] == "+923001112233"
+    assert pending_get.json()["requester"]["address"] == "House 7, Street 2"
+
+    # 2. Collector 1 accepts -> requester sees collector details; Collector 2 is denied (403)
+    accept_resp = await client.patch(
+        f"/api/pickup-requests/{pr_id}",
+        json={"status": "accepted"},
+        headers={"Authorization": f"Bearer {col1_token}"},
+    )
+    assert accept_resp.status_code == 200
+
+    req_after_accept = await client.get(
+        f"/api/pickup-requests/{pr_id}",
+        headers={"Authorization": f"Bearer {req1_token}"},
+    )
+    assert req_after_accept.status_code == 200
+    col_info = req_after_accept.json()["collector"]
+    assert col_info["full_name"] == "Bilal Collector"
+    assert col_info["phone_number"] == "+923214445566"
+    assert col_info["vehicle_info"] == "Suzuki Pickup LEA-4821"
+    assert col_info["role"] == "collector"
+
+    col2_get = await client.get(
+        f"/api/pickup-requests/{pr_id}",
+        headers={"Authorization": f"Bearer {col2_token}"},
+    )
+    assert col2_get.status_code == 403
+
+    # 3. Collector 1 lists recyclers and completes request with recycler_id
+    rec_list_resp = await client.get("/api/recyclers", headers={"Authorization": f"Bearer {col1_token}"})
+    assert rec_list_resp.status_code == 200
+    rec_id = next(r["id"] for r in rec_list_resp.json() if r["registration_number"] == "EPA-PRIV-001")
+
+    complete_resp = await client.patch(
+        f"/api/pickup-requests/{pr_id}",
+        json={"status": "completed", "recycler_id": rec_id},
+        headers={"Authorization": f"Bearer {col1_token}"},
+    )
+    assert complete_resp.status_code == 200
+    comp_data = complete_resp.json()
+    assert comp_data["recycler"]["institute_name"] == "GreenCycle Ltd"
+    assert comp_data["recycler"]["registration_number"] == "EPA-PRIV-001"
+
+    # Recycler and Admin see all nested sections on GET /api/pickup-requests/{id}
+    for tok in (rec_token, admin_token):
+        view = await client.get(
+            f"/api/pickup-requests/{pr_id}",
+            headers={"Authorization": f"Bearer {tok}"},
+        )
+        assert view.status_code == 200
+        body = view.json()
+        assert body["requester"]["phone_number"] == "+923001112233"
+        assert body["collector"]["full_name"] == "Bilal Collector"
+        assert body["recycler"]["institute_name"] == "GreenCycle Ltd"

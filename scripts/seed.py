@@ -18,7 +18,7 @@ load_dotenv(BASE_DIR / ".env")
 
 from sqlalchemy import select, delete
 from app.config import settings
-from app.db import AsyncSessionLocal
+from app.db import get_session_local
 from app.auth import hash_password
 from app.models.users import User, UserRole
 from app.models.requesters import Requester
@@ -37,21 +37,37 @@ USERS_DATA = [
         "email": "admin@ecotrack.com",
         "password": "Admin123!",
         "role": UserRole.ADMIN,
+        "full_name": "EcoTrack Platform Admin",
+        "phone_number": "+923000000001",
     },
     {
         "email": "requester@ecotrack.com",
         "password": "Requester123!",
         "role": UserRole.REQUESTER,
+        "full_name": "Ayesha Siddiqui",
+        "phone_number": "+923001234567",
+        "address": "123 Eco Way, Block 4",
+        "city": "Karachi",
     },
     {
         "email": "collector@ecotrack.com",
         "password": "Collector123!",
         "role": UserRole.COLLECTOR,
+        "full_name": "Bilal Ahmed",
+        "phone_number": "+923219876543",
+        "vehicle_info": "White Suzuki Pickup (LEA-4821)",
+        "employee_or_license_number": "COL-2026-091",
     },
     {
         "email": "recycler@ecotrack.com",
         "password": "Recycler123!",
         "role": UserRole.RECYCLER,
+        "institute_name": "GreenCycle Processing Ltd.",
+        "registration_number": "EPA-REC-2026-001",
+        "institute_address": "Plot 14, Korangi Industrial Estate",
+        "contact_phone": "+922135550199",
+        "accreditation_or_license_details": "ISO 14001 & R2v3 Certified",
+        "description": "Certified electronics dismantling, battery recovery, and PCB refining facility.",
     },
 ]
 
@@ -72,7 +88,9 @@ AREAS_DATA = [
 
 
 async def seed():
-    async with AsyncSessionLocal() as session:
+    SessionLocal = get_session_local()
+    assert SessionLocal is not None, "DATABASE_URL must be configured to run seed.py"
+    async with SessionLocal() as session:
         # Clean up legacy .local dummy entries
         await session.execute(delete(User).where(User.email.like("%@ecotrack.local")))
         await session.flush()
@@ -87,13 +105,31 @@ async def seed():
                     hashed_password=hash_password(u["password"]),
                     role=u["role"],
                     is_active=True,
+                    full_name=u.get("full_name"),
+                    phone_number=u.get("phone_number"),
+                    address=u.get("address"),
+                    city=u.get("city"),
+                    vehicle_info=u.get("vehicle_info"),
+                    employee_or_license_number=u.get("employee_or_license_number"),
+                    institute_name=u.get("institute_name"),
+                    registration_number=u.get("registration_number"),
+                    institute_address=u.get("institute_address"),
+                    contact_phone=u.get("contact_phone"),
+                    accreditation_or_license_details=u.get("accreditation_or_license_details"),
+                    description=u.get("description"),
                 )
                 session.add(user)
                 await session.flush()
 
                 # Add specific profile
                 if user.role == UserRole.REQUESTER:
-                    session.add(Requester(user_id=user.id, phone="555-0101", address="123 Eco Way"))
+                    session.add(
+                        Requester(
+                            user_id=user.id,
+                            phone=u.get("phone_number"),
+                            address=u.get("address"),
+                        )
+                    )
                 elif user.role == UserRole.COLLECTOR:
                     session.add(Collector(user_id=user.id))
                 elif user.role == UserRole.RECYCLER:
@@ -120,6 +156,7 @@ async def seed():
         # Seed sample requests
         requester = created_users.get(UserRole.REQUESTER)
         collector = created_users.get(UserRole.COLLECTOR)
+        recycler = created_users.get(UserRole.RECYCLER)
         if requester and created_areas:
             res_req = await session.execute(
                 select(Requester).where(Requester.user_id == requester.id)
@@ -133,6 +170,13 @@ async def seed():
                 )
                 col_profile = res_col.scalar_one_or_none()
 
+            rec_profile = None
+            if recycler:
+                res_rec = await session.execute(
+                    select(Recycler).where(Recycler.user_id == recycler.id)
+                )
+                rec_profile = res_rec.scalar_one_or_none()
+
             if req_profile:
                 res_pr = await session.execute(
                     select(PickupRequest).where(PickupRequest.requester_id == req_profile.id)
@@ -144,6 +188,7 @@ async def seed():
                             requester_id=req_profile.id,
                             area_id=created_areas[0].id,
                             status=RequestStatus.PENDING,
+                            contact_phone=requester.phone_number,
                             description="2 old desktop towers, 1 CRT monitor, 4 keyboards",
                             requested_at=datetime.now(timezone.utc),
                         ),
@@ -152,14 +197,17 @@ async def seed():
                             collector_id=col_profile.id if col_profile else None,
                             area_id=created_areas[1].id,
                             status=RequestStatus.ACCEPTED,
+                            contact_phone=requester.phone_number,
                             description="15 decommissioned lithium-ion laptop batteries",
                             requested_at=datetime.now(timezone.utc),
                         ),
                         PickupRequest(
                             requester_id=req_profile.id,
                             collector_id=col_profile.id if col_profile else None,
+                            recycler_id=rec_profile.id if rec_profile else None,
                             area_id=created_areas[2].id,
                             status=RequestStatus.COMPLETED,
+                            contact_phone=requester.phone_number,
                             description="Server rack switches and cables batch",
                             requested_at=datetime.now(timezone.utc),
                             completed_at=datetime.now(timezone.utc),

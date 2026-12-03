@@ -1,6 +1,6 @@
 // src/context/AuthContext.tsx
 import React, { useState, useEffect, useCallback } from 'react'
-import type { User, Role, AuthResponse } from '../types'
+import type { User, RegisterPayload, AuthResponse } from '../types'
 import { apiFetch } from '../lib/api'
 import { AuthContext } from './auth-context-base'
 
@@ -55,12 +55,12 @@ export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({ children
     setUser(userData)
   }
 
-  const register = async (email: string, password: string, role: Role) => {
+  const register = async (payload: RegisterPayload) => {
     await apiFetch<User>('/api/auth/register', {
       method: 'POST',
-      body: JSON.stringify({ email, password, role }),
+      body: JSON.stringify(payload),
     })
-    await login(email, password)
+    await login(payload.email, payload.password)
   }
 
   return (
