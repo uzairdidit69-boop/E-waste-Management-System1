@@ -84,19 +84,13 @@ a {
   text-decoration: none;
 }
 
-/* Base button defaults with tactile press feedback */
+/* Base button defaults */
 button {
   font-family: inherit;
   cursor: pointer;
   border: none;
   background: transparent;
   outline: none;
-  transition: transform 120ms var(--ease), opacity 120ms var(--ease);
-  -webkit-tap-highlight-color: transparent;
-}
-
-button:active:not(:disabled) {
-  transform: scale(0.97);
 }
 
 button:focus-visible, a:focus-visible {

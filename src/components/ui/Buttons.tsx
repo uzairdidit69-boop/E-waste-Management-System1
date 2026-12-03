@@ -1,7 +1,6 @@
 // src/components/ui/Buttons.tsx
 import React from 'react'
 import { ArrowRight } from 'lucide-react'
-import { haptics } from '../../lib/haptics'
 
 export interface ButtonProps extends React.ButtonHTMLAttributes<HTMLButtonElement> {
   children: React.ReactNode
@@ -30,15 +29,10 @@ export const PrimaryPill: React.FC<ButtonProps> = ({
   showArrow = false,
   className = '',
   size = 'md',
-  onPointerDown,
   ...props
 }) => {
   return (
     <button
-      onPointerDown={(e) => {
-        haptics.tap()
-        onPointerDown?.(e)
-      }}
       className={`group ${baseStyles} ${sizeStyles[size]} bg-white text-[#0B2418] hover:bg-[#F0F2F8] hover:-translate-y-[1px] shadow-sm ${className}`}
       style={{
         height: size === 'lg' ? '52px' : size === 'sm' ? '38px' : '46px',
@@ -76,15 +70,10 @@ export const BrandPill: React.FC<ButtonProps> = ({
   showArrow = false,
   className = '',
   size = 'md',
-  onPointerDown,
   ...props
 }) => {
   return (
     <button
-      onPointerDown={(e) => {
-        haptics.tap()
-        onPointerDown?.(e)
-      }}
       className={`group ${baseStyles} ${sizeStyles[size]} bg-[#16A34A] text-white hover:bg-[#15803D] hover:-translate-y-[1px] shadow-md ${className}`}
       style={{
         height: size === 'lg' ? '52px' : size === 'sm' ? '38px' : '46px',
@@ -122,15 +111,10 @@ export const AccentPill: React.FC<ButtonProps> = ({
   showArrow = false,
   className = '',
   size = 'md',
-  onPointerDown,
   ...props
 }) => {
   return (
     <button
-      onPointerDown={(e) => {
-        haptics.tap()
-        onPointerDown?.(e)
-      }}
       className={`group ${baseStyles} ${sizeStyles[size]} bg-[#84CC16] text-[#0B2418] hover:bg-[#A3E635] hover:-translate-y-[1px] shadow-sm ${className}`}
       style={{
         height: size === 'lg' ? '52px' : size === 'sm' ? '38px' : '46px',
