@@ -102,109 +102,82 @@ export const Landing: React.FC = () => {
     const ctx = gsap.context(() => {
       const mm = gsap.matchMedia()
 
-      // Desktop animations (> 768px)
+      // Desktop animations (> 768px): fluid, non-blocking scroll animations
       mm.add('(min-width: 769px)', () => {
         if (!reduced) {
-          // --- SECTION 1: KINETIC WORDS ---
-          // 250vh pinned scroll distance with staggered parallax compression
+          // --- SECTION 1: KINETIC WORDS (smooth scrub without scroll locking) ---
           const kineticTl = gsap.timeline({
             scrollTrigger: {
               trigger: kineticSectionRef.current,
-              start: 'top top',
-              end: '+=250%',
-              pin: true,
-              scrub: 0.6,
-              anticipatePin: 1,
+              start: 'top 85%',
+              end: 'center center',
+              scrub: 0.35,
             },
           })
 
-          // Rows start spread vertically and compress into tight stack
           kineticTl
             .fromTo(
               kineticRow1Ref.current,
-              { y: -160, opacity: 0.8 },
+              { y: -80, opacity: 0.7 },
               { y: 0, opacity: 1, ease: 'power2.out' },
               0
             )
             .fromTo(
               kineticRow3Ref.current,
-              { y: 160, opacity: 0.8 },
+              { y: 80, opacity: 0.7 },
               { y: 0, opacity: 1, ease: 'power2.out' },
               0
             )
             .to(
               [kineticRow1Ref.current, kineticRow2Ref.current, kineticRow3Ref.current],
               {
-                letterSpacing: '-0.06em',
+                letterSpacing: '-0.05em',
                 ease: 'none',
               },
-              0.5
+              0.4
             )
 
-          // --- SECTION 2: ONE APP SCROLL STORY ---
-          // 500vh pinned scroll (~100vh per step)
-          // Initial phone reveal from below heading with motion blur
+          // --- SECTION 2: ONE APP SCROLL STORY (seamless GPU transforms, no pin trap) ---
           const oneAppTl = gsap.timeline({
             scrollTrigger: {
               trigger: oneAppSectionRef.current,
-              start: 'top top',
-              end: '+=500%',
-              pin: true,
-              scrub: 0.5,
-              anticipatePin: 1,
+              start: 'top 80%',
+              end: 'bottom 20%',
+              scrub: 0.35,
               onUpdate: (self) => {
-                // Determine active step (0 to 4) based on scroll progress
-                const progress = self.progress
-                const step = Math.min(4, Math.floor(progress * 5))
-                setActiveStep(step)
+                const step = Math.min(4, Math.floor(self.progress * 5))
+                setActiveStep((prev) => (prev === step ? prev : step))
               },
             },
           })
 
-          // Phase A: "One App" heading fades out, phone moves up, sharpens and scales to center
           oneAppTl
             .fromTo(
               oneAppPhoneRef.current,
               {
-                y: '35vh',
-                scale: 0.65,
-                filter: 'blur(14px)',
-                rotationX: 18,
-                rotationZ: -4,
+                y: 60,
+                scale: 0.88,
+                opacity: 0.65,
               },
               {
                 y: 0,
                 scale: 1,
-                filter: 'blur(0px)',
-                rotationX: 0,
-                rotationZ: 0,
+                opacity: 1,
                 ease: 'power2.out',
-                duration: 1.2,
+                duration: 0.6,
               },
               0
             )
             .to(
               oneAppHeadingRef.current,
               {
-                opacity: 0.15,
-                y: -60,
-                scale: 0.9,
+                opacity: 0.25,
+                y: -24,
                 ease: 'power2.out',
-                duration: 1,
+                duration: 0.5,
               },
               0
             )
-
-          // Phase B: Phone subtle floating / inspection tilt while scrolling through steps
-          oneAppTl.to(
-            oneAppPhoneRef.current,
-            {
-              y: '-2vh',
-              ease: 'sine.inOut',
-              duration: 3.8,
-            },
-            1.2
-          )
         }
       })
 
@@ -234,7 +207,7 @@ export const Landing: React.FC = () => {
       style={{
         backgroundColor: '#FAF5EB',
         color: '#0B2418',
-        overflowX: 'hidden',
+        overflowX: 'clip',
         position: 'relative',
         width: '100%',
       }}

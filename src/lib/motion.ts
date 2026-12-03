@@ -19,19 +19,25 @@ export function initSmoothScroll(): (() => void) | undefined {
   if (typeof window === 'undefined') return
 
   if (isReducedMotion()) {
-    // Under reduced motion, do not initialize Lenis
     return
   }
 
-  // Set up Lenis smooth scrolling
+  // Avoid duplicate Lenis instances on route transitions
+  if (lenisInstance) {
+    lenisInstance.destroy()
+    lenisInstance = null
+  }
+
+  // Snappy, seamless Lenis smooth scrolling
   const lenis = new Lenis({
-    duration: 1.1,
+    duration: 0.85,
     easing: (t) => Math.min(1, 1.001 - Math.pow(2, -10 * t)),
     orientation: 'vertical',
     gestureOrientation: 'vertical',
     smoothWheel: true,
-    wheelMultiplier: 1.0,
-    touchMultiplier: 1.5,
+    wheelMultiplier: 1.05,
+    touchMultiplier: 1.4,
+    autoResize: true,
   })
   lenisInstance = lenis
 
@@ -45,13 +51,17 @@ export function initSmoothScroll(): (() => void) | undefined {
   gsap.ticker.add(updateTicker)
   gsap.ticker.lagSmoothing(0)
 
-  // Clean up
+  requestAnimationFrame(() => {
+    ScrollTrigger.refresh()
+  })
+
   return () => {
     gsap.ticker.remove(updateTicker)
     lenis.destroy()
-    lenisInstance = null
+    if (lenisInstance === lenis) {
+      lenisInstance = null
+    }
   }
 }
 
 export { gsap, ScrollTrigger, lenisInstance }
-
