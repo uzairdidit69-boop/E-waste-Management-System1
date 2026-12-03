@@ -14,7 +14,7 @@ const baseStyles = `
   transition-all duration-[180ms] ease-[cubic-bezier(0.22,1,0.36,1)]
   rounded-[999px] cursor-pointer disabled:opacity-50 disabled:cursor-not-allowed
   active:scale-[0.97] focus-visible:outline-none focus-visible:ring-2
-  focus-visible:ring-[#FF6B35] focus-visible:ring-offset-2
+  focus-visible:ring-[#84CC16] focus-visible:ring-offset-2
 `
 
 const sizeStyles = {
@@ -115,12 +115,12 @@ export const AccentPill: React.FC<ButtonProps> = ({
 }) => {
   return (
     <button
-      className={`group ${baseStyles} ${sizeStyles[size]} bg-[#FF6B35] text-[#0B2418] hover:bg-[#ff9142] hover:-translate-y-[1px] shadow-sm ${className}`}
+      className={`group ${baseStyles} ${sizeStyles[size]} bg-[#84CC16] text-[#0B2418] hover:bg-[#A3E635] hover:-translate-y-[1px] shadow-sm ${className}`}
       style={{
         height: size === 'lg' ? '52px' : size === 'sm' ? '38px' : '46px',
         borderRadius: 'var(--r-pill)',
         fontWeight: 600,
-        backgroundColor: '#FF6B35',
+        backgroundColor: '#84CC16',
         color: '#0B2418',
         border: 'none',
         display: 'inline-flex',
@@ -253,7 +253,7 @@ export const TileIconButton: React.FC<TileIconProps> = ({
   let resolvedColor = color || '#FAF5EB'
 
   if (variant === 'cantaloupe') {
-    resolvedBg = '#FF6B35'
+    resolvedBg = '#84CC16'
     resolvedColor = '#0B2418' // Contrast rule: Midnight on Cantaloupe
   } else if (variant === 'blue') {
     resolvedBg = '#16A34A'

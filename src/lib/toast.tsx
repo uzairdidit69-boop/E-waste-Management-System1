@@ -55,7 +55,7 @@ export const ToastProvider: React.FC<{ children: React.ReactNode }> = ({ childre
   const kindStyle: Record<ToastKind, React.CSSProperties> = {
     success: { background: '#059669', color: '#fff' },
     error: { background: '#DC2626', color: '#fff' },
-    warning: { background: '#FF6B35', color: '#0B2418' },
+    warning: { background: '#84CC16', color: '#0B2418' },
     info: { background: '#16A34A', color: '#fff' },
   }
 

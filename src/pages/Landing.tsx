@@ -329,6 +329,34 @@ export const Landing: React.FC = () => {
           </Link>
         </div>
 
+        {/* Hero E-Waste Recycling Video Showcase */}
+        <div
+          style={{
+            marginTop: '44px',
+            width: '100%',
+            maxWidth: '920px',
+            borderRadius: '24px',
+            overflow: 'hidden',
+            border: '2px solid rgba(11, 36, 24, 0.14)',
+            boxShadow: '0 24px 60px rgba(11, 36, 24, 0.18)',
+            backgroundColor: '#0B2418',
+          }}
+        >
+          <video
+            src="/media/ewaste-hero.mp4"
+            autoPlay
+            loop
+            muted
+            playsInline
+            style={{
+              width: '100%',
+              maxHeight: '460px',
+              objectFit: 'cover',
+              display: 'block',
+            }}
+          />
+        </div>
+
         {/* Scroll down indicator */}
         <div
           style={{
@@ -420,7 +448,7 @@ export const Landing: React.FC = () => {
                 fontWeight: 700,
                 letterSpacing: '-0.05em',
                 lineHeight: 0.9,
-                color: '#FF6B35',
+                color: '#84CC16',
                 userSelect: 'none',
               }}
             >
@@ -589,7 +617,7 @@ export const Landing: React.FC = () => {
                     }}
                   >
                     <div style={{ fontSize: '11px', color: '#A7C4B5', marginBottom: '4px' }}>VERIFIED IMPACT</div>
-                    <div style={{ fontSize: '24px', fontWeight: 700, color: '#FF6B35' }}>34.2 kg</div>
+                    <div style={{ fontSize: '24px', fontWeight: 700, color: '#84CC16' }}>34.2 kg</div>
                     <div style={{ fontSize: '12px', color: '#A7C4B5' }}>diverted from landfills this year</div>
                   </div>
 
@@ -641,11 +669,11 @@ export const Landing: React.FC = () => {
                             width: '32px',
                             height: '32px',
                             borderRadius: '8px',
-                            background: '#FFE8DC',
+                            background: '#ECFCCB',
                             display: 'flex',
                             alignItems: 'center',
                             justifyContent: 'center',
-                            color: '#FF6B35',
+                            color: '#84CC16',
                           }}
                         >
                           <Cpu size={16} />
@@ -737,7 +765,7 @@ export const Landing: React.FC = () => {
                       SERVICE ADDRESS
                     </div>
                     <div style={{ display: 'flex', alignItems: 'center', gap: '6px', fontSize: '12px', fontWeight: 600 }}>
-                      <MapPin size={14} color="#FF6B35" />
+                      <MapPin size={14} color="#84CC16" />
                       742 Evergreen Terrace, Sector 4
                     </div>
                   </div>
@@ -814,8 +842,8 @@ export const Landing: React.FC = () => {
                         style={{
                           fontSize: '10px',
                           fontWeight: 700,
-                          background: '#FFE8DC',
-                          color: '#FF6B35',
+                          background: '#ECFCCB',
+                          color: '#84CC16',
                           padding: '2px 8px',
                           borderRadius: '999px',
                         }}
@@ -862,7 +890,7 @@ export const Landing: React.FC = () => {
                     </div>
                     <div style={{ display: 'flex', justifyContent: 'space-between', marginBottom: '6px' }}>
                       <span style={{ fontSize: '12px', color: '#FAF5EB' }}>Gold (Au)</span>
-                      <span style={{ fontSize: '12px', fontWeight: 700, color: '#FF6B35' }}>0.82 grams</span>
+                      <span style={{ fontSize: '12px', fontWeight: 700, color: '#84CC16' }}>0.82 grams</span>
                     </div>
                     <div style={{ display: 'flex', justifyContent: 'space-between', marginBottom: '6px' }}>
                       <span style={{ fontSize: '12px', color: '#FAF5EB' }}>Copper (Cu)</span>
@@ -1057,7 +1085,7 @@ export const Landing: React.FC = () => {
               height: '100%',
               borderRadius: '50%',
               background:
-                'conic-gradient(from 0deg, #16A34A, #FF6B35, #15803D, #FFE8DC, #16A34A)',
+                'conic-gradient(from 0deg, #16A34A, #84CC16, #15803D, #ECFCCB, #16A34A)',
               filter: 'blur(65px)',
               animation: 'rotateTorus 22s linear infinite',
             }}
@@ -1099,8 +1127,8 @@ export const Landing: React.FC = () => {
                 border: '1px solid rgba(255, 255, 255, 0.12)',
               }}
             >
-              <Leaf size={14} color="#FF6B35" />
-              <span style={{ fontSize: '12px', fontWeight: 600, color: '#FF6B35' }}>
+              <Leaf size={14} color="#84CC16" />
+              <span style={{ fontSize: '12px', fontWeight: 600, color: '#84CC16' }}>
                 Join 18,000+ generators
               </span>
             </div>
@@ -1222,8 +1250,8 @@ export const Landing: React.FC = () => {
                             width: '36px',
                             height: '36px',
                             borderRadius: '10px',
-                            background: '#FFE8DC',
-                            color: '#FF6B35',
+                            background: '#ECFCCB',
+                            color: '#84CC16',
                             display: 'flex',
                             alignItems: 'center',
                             justifyContent: 'center',
@@ -1258,7 +1286,7 @@ export const Landing: React.FC = () => {
                         padding: '16px',
                       }}
                     >
-                      <div style={{ fontSize: '10px', fontWeight: 700, color: '#FF6B35', marginBottom: '4px' }}>
+                      <div style={{ fontSize: '10px', fontWeight: 700, color: '#84CC16', marginBottom: '4px' }}>
                         REWARDS WALLET
                       </div>
                       <div style={{ fontSize: '20px', fontWeight: 700, color: '#FAF5EB' }}>480 Green Points</div>
@@ -1362,7 +1390,7 @@ export const Landing: React.FC = () => {
                       }}
                     >
                       <div style={{ display: 'flex', alignItems: 'center', gap: '8px' }}>
-                        <Award size={18} color="#FF6B35" />
+                        <Award size={18} color="#84CC16" />
                         <div>
                           <div style={{ fontSize: '12px', fontWeight: 600, color: '#FAF5EB' }}>
                             Automated Scope 3 GHG Reports
@@ -1376,6 +1404,94 @@ export const Landing: React.FC = () => {
                 )}
               </div>
             </PhoneMockup>
+          </div>
+        </div>
+      </section>
+
+      {/* ─── 3.5 HARDWARE RECOVERY SHOWCASE (Image) ─── */}
+      <section
+        style={{
+          backgroundColor: '#F2EADF',
+          padding: '88px 24px',
+          borderTop: '1px solid rgba(11, 36, 24, 0.08)',
+        }}
+      >
+        <div
+          style={{
+            maxWidth: '1120px',
+            margin: '0 auto',
+            display: 'grid',
+            gridTemplateColumns: 'repeat(auto-fit, minmax(300px, 1fr))',
+            gap: '40px',
+            alignItems: 'center',
+          }}
+        >
+          <div
+            style={{
+              borderRadius: '24px',
+              overflow: 'hidden',
+              border: '2px solid rgba(11, 36, 24, 0.12)',
+              boxShadow: '0 20px 48px rgba(11, 36, 24, 0.14)',
+              backgroundColor: '#0B2418',
+            }}
+          >
+            <img
+              src="/media/ewaste-hardware.jpg"
+              alt="Recovered circuit boards, GPUs, and electronics hardware"
+              style={{
+                width: '100%',
+                height: '380px',
+                objectFit: 'cover',
+                display: 'block',
+              }}
+            />
+          </div>
+          <div>
+            <div
+              style={{
+                display: 'inline-flex',
+                alignItems: 'center',
+                gap: '8px',
+                padding: '6px 14px',
+                borderRadius: 'var(--r-pill)',
+                backgroundColor: '#DCFCE7',
+                color: '#15803D',
+                fontSize: '12px',
+                fontWeight: 700,
+                marginBottom: '16px',
+              }}
+            >
+              <Recycle size={14} />
+              Certified Component Recovery
+            </div>
+            <h2
+              style={{
+                fontSize: 'clamp(28px, 3.6vw, 42px)',
+                fontWeight: 700,
+                letterSpacing: '-0.03em',
+                color: '#0B2418',
+                marginBottom: '16px',
+              }}
+            >
+              Every board, GPU, and battery tracked to zero landfill.
+            </h2>
+            <p
+              style={{
+                fontSize: '16px',
+                lineHeight: 1.6,
+                color: '#4B5E53',
+                marginBottom: '28px',
+              }}
+            >
+              From decommissioned graphics cards and server motherboards to industrial batteries,
+              EcoTrack routes each batch through verified collectors and licensed recyclers with full
+              chain-of-custody visibility.
+            </p>
+            <Link to="/register" style={{ textDecoration: 'none' }}>
+              <BrandPill size="md" showArrow>
+                Schedule a pickup
+              </BrandPill>
+            </Link>
           </div>
         </div>
       </section>

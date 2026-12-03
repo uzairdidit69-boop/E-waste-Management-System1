@@ -84,7 +84,7 @@ export const Layout: React.FC = () => {
           <div style={{ fontWeight: 600, color: '#FAF5EB', wordBreak: 'break-all' }}>{user.email}</div>
           <div
             style={{
-              color: '#FF6B35',
+              color: '#84CC16',
               fontSize: '11px',
               fontWeight: 700,
               textTransform: 'uppercase',

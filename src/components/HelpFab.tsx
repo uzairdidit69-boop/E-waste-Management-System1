@@ -103,7 +103,7 @@ export const HelpFab: React.FC = () => {
           borderRadius: '50%',
           display: 'grid',
           placeItems: 'center',
-          background: '#FF6B35',
+          background: '#84CC16',
           color: '#0B2418',
           border: 'none',
           cursor: 'pointer',

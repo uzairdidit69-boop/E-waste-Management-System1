@@ -214,7 +214,7 @@ export const PillNav: React.FC = () => {
               fontWeight: 700,
               letterSpacing: '0.08em',
               textTransform: 'uppercase',
-              color: '#FF6B35',
+              color: '#84CC16',
               marginBottom: '6px',
               paddingLeft: '4px',
             }}
@@ -341,7 +341,7 @@ export const PillNav: React.FC = () => {
                 <ChevronDown
                   size={13}
                   style={{
-                    color: activeMenu === 'requester' ? '#FF6B35' : 'rgba(255,255,255,0.5)',
+                    color: activeMenu === 'requester' ? '#84CC16' : 'rgba(255,255,255,0.5)',
                     transition: 'transform 180ms, color 180ms',
                     transform: activeMenu === 'requester' ? 'rotate(180deg)' : 'rotate(0deg)',
                   }}
@@ -369,7 +369,7 @@ export const PillNav: React.FC = () => {
                 <ChevronDown
                   size={13}
                   style={{
-                    color: activeMenu === 'collector' ? '#FF6B35' : 'rgba(255,255,255,0.5)',
+                    color: activeMenu === 'collector' ? '#84CC16' : 'rgba(255,255,255,0.5)',
                     transition: 'transform 180ms, color 180ms',
                     transform: activeMenu === 'collector' ? 'rotate(180deg)' : 'rotate(0deg)',
                   }}
@@ -397,7 +397,7 @@ export const PillNav: React.FC = () => {
                 <ChevronDown
                   size={13}
                   style={{
-                    color: activeMenu === 'recycler' ? '#FF6B35' : 'rgba(255,255,255,0.5)',
+                    color: activeMenu === 'recycler' ? '#84CC16' : 'rgba(255,255,255,0.5)',
                     transition: 'transform 180ms, color 180ms',
                     transform: activeMenu === 'recycler' ? 'rotate(180deg)' : 'rotate(0deg)',
                   }}
@@ -454,7 +454,7 @@ export const PillNav: React.FC = () => {
                 padding: '0 14px',
                 height: '36px',
                 borderRadius: '999px',
-                background: '#FF6B35',
+                background: '#84CC16',
                 color: '#0B2418',
                 fontWeight: 700,
                 fontSize: '13px',
@@ -465,10 +465,10 @@ export const PillNav: React.FC = () => {
                 touchAction: 'manipulation',
               }}
               onMouseEnter={(e) => {
-                (e.currentTarget as HTMLElement).style.background = '#ff9142'
+                (e.currentTarget as HTMLElement).style.background = '#A3E635'
               }}
               onMouseLeave={(e) => {
-                (e.currentTarget as HTMLElement).style.background = '#FF6B35'
+                (e.currentTarget as HTMLElement).style.background = '#84CC16'
               }}
             >
               <User size={13} />
@@ -515,7 +515,7 @@ export const PillNav: React.FC = () => {
               padding: '0 16px',
               height: '36px',
               borderRadius: '999px',
-              background: '#FF6B35',
+              background: '#84CC16',
               color: '#0B2418',
               fontWeight: 700,
               fontSize: '13px',
@@ -526,10 +526,10 @@ export const PillNav: React.FC = () => {
               touchAction: 'manipulation',
             }}
             onMouseEnter={(e) => {
-              (e.currentTarget as HTMLElement).style.background = '#ff9142'
+              (e.currentTarget as HTMLElement).style.background = '#A3E635'
             }}
             onMouseLeave={(e) => {
-              (e.currentTarget as HTMLElement).style.background = '#FF6B35'
+              (e.currentTarget as HTMLElement).style.background = '#84CC16'
             }}
           >
             Sign in

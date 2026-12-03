@@ -13,13 +13,13 @@
   --color-primary: #16A34A;
   --color-primary-dark: #15803D;
   --color-primary-glow: #DCFCE7;
-  --color-accent: #FF6B35;
-  --color-accent-glow: #FFE8DC;
+  --color-accent: #84CC16;
+  --color-accent-glow: #ECFCCB;
 
   --color-success: #059669;
   --color-success-bg: #ECFDF5;
   --color-warning: #D97706;
-  --color-warning-bg: #FFE8DC;
+  --color-warning-bg: #ECFCCB;
   --color-danger: #DC2626;
   --color-danger-bg: #FEE2E2;
 
@@ -351,7 +351,7 @@ tbody tr:hover {
 }
 
 .badge.pending {
-  background: #FFE8DC;
+  background: #ECFCCB;
   color: #D97706;
   border: 1px solid rgba(255, 160, 90, 0.4);
 }
@@ -513,7 +513,7 @@ tbody tr:hover {
 .auth-bg-orb.blue {
   width: 500px;
   height: 500px;
-  background: #FFE8DC;
+  background: #ECFCCB;
   bottom: -150px;
   right: -150px;
   opacity: 0.6;

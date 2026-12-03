@@ -45,7 +45,7 @@ const SIZE: Record<Size, React.CSSProperties> = {
 const VARIANT: Record<Variant, React.CSSProperties> = {
   primary: { background: '#16A34A', color: '#FAF5EB' },
   brand: { background: '#16A34A', color: '#FAF5EB' },
-  accent: { background: '#FF6B35', color: '#0B2418' },
+  accent: { background: '#84CC16', color: '#0B2418' },
   ghost: {
     background: 'transparent',
     color: '#0B2418',
@@ -119,13 +119,13 @@ export const Button = React.forwardRef<HTMLButtonElement, ButtonProps>(
         <style>{`
           @keyframes btnSpin { to { transform: rotate(360deg); } }
           .pill-btn:focus-visible {
-            outline: 2px solid #FF6B35;
+            outline: 2px solid #84CC16;
             outline-offset: 2px;
           }
           @media (hover: hover) {
             .pill-btn-primary:hover { background: #15803D !important; }
             .pill-btn-brand:hover   { background: #15803D !important; }
-            .pill-btn-accent:hover  { background: #ff9142 !important; }
+            .pill-btn-accent:hover  { background: #A3E635 !important; }
             .pill-btn-ghost:hover   { background: #F2EADF !important; }
             .pill-btn-danger:hover  { background: #FEE2E2 !important; }
           }
