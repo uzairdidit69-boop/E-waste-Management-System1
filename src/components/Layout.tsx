@@ -15,6 +15,8 @@ export const Layout: React.FC = () => {
       case '/dashboard':
       case '/':
         return { title: 'Dashboard', subtitle: 'Overview of your e-waste activity' }
+      case '/admin':
+        return { title: 'Admin Command Center', subtitle: 'Full visibility across operations, users, and areas' }
       case '/requests':
         return { title: 'Pickup Requests', subtitle: 'Manage waste collection requests' }
       case '/requests/new':
@@ -67,6 +69,16 @@ export const Layout: React.FC = () => {
         >
           <IconMap /> Service Areas
         </NavLink>
+
+        {user.role === 'admin' && (
+          <NavLink
+            to="/admin"
+            className={({ isActive }) => `nav-item ${isActive ? 'active' : ''}`}
+            id="nav-admin"
+          >
+            <IconRecycle /> Admin Command
+          </NavLink>
+        )}
 
         <div className="sidebar-spacer" />
 

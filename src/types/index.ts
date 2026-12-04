@@ -110,3 +110,36 @@ export interface AuthResponse {
 export interface ApiErrorDetail {
   detail: string | { msg: string; loc?: (string | number)[] }[]
 }
+
+export interface AdminSummary {
+  total_users: number
+  active_users: number
+  requesters_count: number
+  collectors_count: number
+  recyclers_count: number
+  admins_count: number
+  total_areas: number
+  total_requests: number
+  pending_requests: number
+  accepted_requests: number
+  completed_requests: number
+  cancelled_requests: number
+  completion_rate: number
+}
+
+export interface AreaStats {
+  id: number
+  name: string
+  description: string | null
+  total_requests: number
+  pending_requests: number
+  accepted_requests: number
+  completed_requests: number
+}
+
+export interface AdminOverviewResponse {
+  summary: AdminSummary
+  users: User[]
+  areas: AreaStats[]
+  requests: PickupRequest[]
+}

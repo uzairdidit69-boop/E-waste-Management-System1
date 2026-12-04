@@ -11,6 +11,7 @@ import { RequestList } from './pages/RequestList'
 import { RequestForm } from './pages/RequestForm'
 import { RequestDetail } from './pages/RequestDetail'
 import { AreaManager } from './pages/AreaManager'
+import { AdminDashboard } from './pages/AdminDashboard'
 import { PillNav } from './components/PillNav'
 import { HelpFab } from './components/HelpFab'
 import { ToastProvider } from './lib/toast'
@@ -50,6 +51,14 @@ export default function App() {
                 }
               />
               <Route path="/areas" element={<AreaManager />} />
+              <Route
+                path="/admin"
+                element={
+                  <ProtectedRoute allowedRoles={['admin']}>
+                    <AdminDashboard />
+                  </ProtectedRoute>
+                }
+              />
             </Route>
 
             {/* Fallback */}

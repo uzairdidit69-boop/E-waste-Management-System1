@@ -2,10 +2,20 @@
 import React, { useState, useEffect } from 'react'
 import { Link } from 'react-router-dom'
 import type { PickupRequest, Area } from '../types'
+import { useAuth } from '../context/useAuth'
 import { apiFetch } from '../lib/api'
 import { IconPackage, IconRecycle } from '../components/Icons'
+import { AdminDashboard } from './AdminDashboard'
 
 export const Dashboard: React.FC = () => {
+  const { user } = useAuth()
+  if (user?.role === 'admin') {
+    return <AdminDashboard />
+  }
+  return <StandardDashboard />
+}
+
+const StandardDashboard: React.FC = () => {
   const [requests, setRequests] = useState<PickupRequest[]>([])
   const [areas, setAreas] = useState<Area[]>([])
   const [loading, setLoading] = useState<boolean>(true)

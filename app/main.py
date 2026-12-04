@@ -13,7 +13,7 @@ from starlette.exceptions import HTTPException as StarletteHTTPException
 
 from .config import settings
 from .db import get_session_local
-from .routers import areas, auth, pickup_requests, recyclers, users
+from .routers import admin, areas, auth, pickup_requests, recyclers, users
 
 logger = logging.getLogger("ecotrack")
 
@@ -65,6 +65,7 @@ app.include_router(users.router, prefix="/api/users", tags=["users"])
 app.include_router(areas.router, prefix="/api/areas", tags=["areas"])
 app.include_router(pickup_requests.router, prefix="/api/pickup-requests", tags=["pickup-requests"])
 app.include_router(recyclers.router, prefix="/api/recyclers", tags=["recyclers"])
+app.include_router(admin.router, prefix="/api/admin", tags=["admin"])
 
 
 @app.get("/api/health", tags=["health"])
